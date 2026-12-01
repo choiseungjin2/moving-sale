@@ -201,6 +201,20 @@ const VACUUM_DESCRIPTION = `LG 코드제로 A9 무선청소기입니다. 미국 
 • 헤드·거치대 등에 사용감이 있으나 정상 작동합니다
 • 2021년식 배터리 연식 및 사용감을 감안해 가격을 낮춰 책정했습니다`
 
+const DYSON_DESCRIPTION = `다이슨 슈퍼소닉(Dyson Supersonic) 헤어드라이어 레드/니켈 모델입니다 (미국 110V 정품 ALCI 안전 플러그).
+
+[구성품]
+• 드라이어 본체
+• 정품 마그네틱 스탠드 거치대
+• 노즐 2종 (스무딩 노즐 · 스타일링 콘센트레이터)
+
+[상태]
+• 링 테두리에 미세한 페인트 벗겨짐이 있습니다
+• 스탠드에 생활 사용감이 있습니다
+• 작동은 잘 되며, 전원선 보호 비닐이 그대로 남아 있습니다
+
+• 참고 신품가: 스탠드 포함 약 $429~$499`
+
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
 const photo = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -324,6 +338,21 @@ const ITEM_UPDATES = {
     artCount: 0,
     images: [photo('items/itm_025/1.jpg'), photo('items/itm_025/2.jpg')],
     description: KIDS_CHAIR_DESCRIPTION,
+  },
+  itm_027: {
+    rev: 1,
+    title: '다이슨 슈퍼소닉 헤어드라이어 (스탠드 · 노즐 2개 포함)',
+    category: '뷰티가전',
+    price: 125,
+    originalPrice: null,
+    priceNote: '미국 110V · 정품 마그네틱 스탠드 · 노즐 2개 포함',
+    artCount: 0,
+    images: [
+      photo('items/itm_027/1.jpg'),
+      photo('items/itm_027/2.jpg'),
+      photo('items/itm_027/3.jpg'),
+    ],
+    description: DYSON_DESCRIPTION,
   },
   itm_034: {
     rev: 3,
