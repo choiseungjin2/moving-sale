@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (40 items) from the user's
+// Seed content: the real moving-sale list (41 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -61,6 +61,7 @@ const RAW = [
   [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
   [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
   [40, '마이크로 맥시 디럭스 킥보드 2대', '유아/완구', 'kids', 0, false],
+  [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -175,6 +176,31 @@ const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입�
 
 • 참고 신품가: $189.99 (추가 토너·레터지 별도)`
 
+const RUG_DESCRIPTION = `이케아 SKOGSDUVA 그린 하이파일 러그입니다. (품번 405.782.78 · 2024-09-24 제조)
+
+[주요 스펙 (IKEA SKOGSDUVA)]
+• 크기: 133 × 160 cm (4'4" × 5'3")
+• 소재: 100% 폴리에스터 파일 · 합성고무 뒷면
+• 색상: 그린
+
+[상태]
+• 생활 사용감 있음
+
+• 참고 신품가: IKEA 미국 정가 $69.99`
+
+const VACUUM_DESCRIPTION = `LG 코드제로 A9 무선청소기입니다. 미국 110V 정품 전원 어댑터를 포함해 바로 사용하실 수 있습니다.
+
+[구성품]
+• 본체 (Smart Inverter Motor)
+• 바닥 스탠드형 충전 거치대
+• 배터리 2개 (여분 배터리 2021-05-20 제조 포함)
+• 미사용 비닐 포장 미니 파워/침구 브러시
+• 틈새 노즐 · 2-in-1 콤비네이션 브러시 · 액세서리 홀더
+
+[상태]
+• 헤드·거치대 등에 사용감이 있으나 정상 작동합니다
+• 2021년식 배터리 연식 및 사용감을 감안해 가격을 낮춰 책정했습니다`
+
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
 const photo = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -273,6 +299,22 @@ const ITEM_UPDATES = {
     ],
     description: COFFEE_DESCRIPTION,
   },
+  itm_024: {
+    rev: 1,
+    title: 'LG 코드제로 A9 무선청소기 (배터리 2개 · 스탠드 포함)',
+    category: '생활가전',
+    price: 95,
+    originalPrice: null,
+    priceNote: '배터리 2개 · 충전 스탠드 · 미사용 침구브러시 포함',
+    artCount: 0,
+    images: [
+      photo('items/itm_024/1.jpg'),
+      photo('items/itm_024/2.jpg'),
+      photo('items/itm_024/3.jpg'),
+      photo('items/itm_024/4.jpg'),
+    ],
+    description: VACUUM_DESCRIPTION,
+  },
   itm_025: {
     rev: 4,
     title: '이케아 POÄNG 어린이 암체어 (2개)',
@@ -335,6 +377,17 @@ const ITEM_UPDATES = {
     ],
     description: KICKBOARD_DESCRIPTION,
   },
+  itm_041: {
+    rev: 1,
+    title: '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)',
+    category: '인테리어',
+    price: 15,
+    originalPrice: null,
+    priceNote: '품번 405.782.78 · 2024년 9월 제조 · 사용감 있음',
+    artCount: 0,
+    images: [photo('items/itm_041/1.jpg'), photo('items/itm_041/2.jpg')],
+    description: RUG_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -363,7 +416,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 3
+export const SEED_VERSION = 4
 
 export function seedData() {
   return {
