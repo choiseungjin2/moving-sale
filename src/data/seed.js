@@ -215,15 +215,27 @@ const DYSON_DESCRIPTION = `다이슨 슈퍼소닉(Dyson Supersonic) 헤어드라
 
 • 참고 신품가: 스탠드 포함 약 $429~$499`
 
-const IRON_DESCRIPTION = `Sunbeam Turbo Steam Master Professional 스팀 다리미(모델명 GCSBCS-212, 미국 120V / 1500W)와 다리미판 일괄 세트입니다.
+const IRON_DESCRIPTION = `이케아(IKEA) 다리미판, Sunbeam Turbo Steam Master Professional 다리미(모델명 GCSBCS-212, 미국 120V / 1500W), Conair 핸디 스팀다리미(미국 120V) 3종 일괄 세트입니다.
 
 [특징 및 구성]
-• 스테인리스 스틸 열판 · 스팀 강도 조절 · Fabric Select 기능
-• 기하학 패턴 커버 다리미판 포함
-• 미국 120V 표준 2핀 플러그
+• 이케아 다리미판 (기하학 패턴 커버)
+• Sunbeam 스팀 다리미 (스테인리스 열판 · Fabric Select)
+• Conair 핸디 스팀다리미 (외출 전 주름 정리용)
+• 모두 미국 120V 표준 플러그
 
 [상태]
-• 열판 및 커버 모두 전반적으로 깔끔하고 작동 잘 됩니다.`
+• 전반적으로 깔끔하고 모두 정상 작동합니다.`
+
+const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 가열식 스팀 가습기 (LVHD3001W, 미국 120V / 500W)입니다.
+
+[주요 스펙]
+• 모델명: LVHD3001W (2020년 11월 제조)
+• 가습량: 3.0L / 12h
+• 차일드락 · 타이머 · 가습량 조절 터치 버튼
+• 미국 120V 표준 플러그
+
+[상태]
+• 외관 깔끔하며 정상 작동합니다. (2020년식 연식 감안해 가격 책정)`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -248,17 +260,18 @@ const ITEM_UPDATES = {
     description: HAY_TABLE_DESCRIPTION,
   },
   itm_004: {
-    rev: 1,
-    title: 'Sunbeam 스팀 다리미 (GCSBCS-212) · 다리미판 세트',
+    rev: 2,
+    title: '이케아 다리미판 · Sunbeam 다리미 · Conair 스팀다리미 (3종)',
     category: '생활가전',
-    price: 12,
+    price: 15,
     originalPrice: null,
-    priceNote: '미국 120V · 스팀 다리미 + 다리미판 일괄',
+    priceNote: '미국 120V · 다리미판(이케아) + 스팀다리미 2종 일괄',
     artCount: 0,
     images: [
       photo('items/itm_004/1.jpg'),
       photo('items/itm_004/2.jpg'),
       photo('items/itm_004/3.jpg'),
+      photo('items/itm_004/4.jpg'),
     ],
     description: IRON_DESCRIPTION,
   },
@@ -378,6 +391,17 @@ const ITEM_UPDATES = {
       photo('items/itm_027/3.jpg'),
     ],
     description: DYSON_DESCRIPTION,
+  },
+  itm_033: {
+    rev: 1,
+    title: 'Livatro 가열식 스팀 가습기 (LVHD3001W)',
+    category: '생활가전',
+    price: 20,
+    originalPrice: null,
+    priceNote: '미국 120V · 가열식(스팀) · 3.0L/12h',
+    artCount: 0,
+    images: [photo('items/itm_033/1.jpg'), photo('items/itm_033/2.jpg')],
+    description: HUMIDIFIER_DESCRIPTION,
   },
   itm_034: {
     rev: 3,
