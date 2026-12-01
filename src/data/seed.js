@@ -441,7 +441,7 @@ const ITEM_UPDATES = {
     description: CAMP_CHAIR_DESCRIPTION,
   },
   itm_040: {
-    rev: 2,
+    rev: 3,
     title: '마이크로 맥시 디럭스(Micro Maxi Deluxe) 킥보드 2대',
     category: '유아/완구',
     price: 70,
