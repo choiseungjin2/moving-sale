@@ -74,14 +74,18 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
             {/* gallery */}
             <div className="bg-paper-2 md:border-r md:border-line/70">
               <div className="md:sticky md:top-0">
-              <div className="relative aspect-[4/3] w-full overflow-hidden">
+              <div
+                className={`relative w-full overflow-hidden ${
+                  current.type === 'url' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                }`}
+              >
                 {current.type === 'url' ? (
                   <img
                     src={current.src}
                     alt={item.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-contain"
+                    className="h-full w-full object-cover"
                   />
                 ) : (
                   <ItemArt art={current.art} variant={current.variant} frame={false} className="h-full w-full" />
