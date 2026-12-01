@@ -15,7 +15,7 @@ export const DEFAULT_SETTINGS = {
   smokeFree: true,
   paymentMethods: 'Zelle / Venmo',
   kakaoUrl: '',
-  contactEmail: 'craxia@gmail.com',
+  contactEmail: '',
   pin: '1234',
 }
 
@@ -60,8 +60,20 @@ const RAW = [
   [37, '헬멧 (2개)', '스포츠', 'box', 2, false],
 ]
 
-const CAR_DESCRIPTION =
-  '2018년식 Honda HR-V LX, 주행 80,500마일입니다.\n참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.'
+const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
+
+[구매 및 운행 이력]
+• 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 29,500 mi 운행
+• 보유 중 무사고 · 비흡연 · 반려동물 없는 가정 운행
+• Carfax 기준 미조치 리콜 0건 · VA 등록 2027-07-31까지 유효
+
+[주요 정비 이력 (Carfax 확인)]
+• 2025-08-06 (53,390 mi) / 2025-12-04 (61,386 mi): 오일·필터 및 오일류 점검
+• 2026-03-14 (66,301 mi): VA 안전검사(Safety Inspection) 통과 (~2027년 3월 유효)
+• 2026-04-09 (70,147 mi): 오일·필터 교체 및 냉각수 플러시
+• 2026-10-21 (77,073 mi): 합성유 오일·필터, 엔진/캐빈 에어필터 교체
+
+참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => ({
   id: `itm_${String(no).padStart(3, '0')}`,
