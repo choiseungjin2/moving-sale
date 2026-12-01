@@ -77,7 +77,7 @@ export function Hero({ settings, counts }) {
               <br />
               좋은 분께 넘깁니다
             </h2>
-            <p className="mt-2.5 line-clamp-2 max-w-md text-[12px] leading-relaxed text-ink-soft sm:mt-3 sm:line-clamp-none sm:text-[13.5px]">
+            <p className="mt-2.5 max-w-md text-[12px] leading-relaxed text-ink-soft sm:mt-3 sm:text-[13.5px]">
               {settings.intro}
             </p>
             <div className="mt-3 hidden flex-wrap gap-1.5 sm:flex sm:mt-4">
