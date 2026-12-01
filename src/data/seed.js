@@ -252,7 +252,22 @@ const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 
 [상태]
 • 외관 깔끔하며 정상 작동합니다. (2020년식 연식 감안해 가격 책정)`
 
-const FLOOR_LAMP_DESCRIPTION = `상단 업라이트 조명 + 하단 독서등 2구 구성의 이케아 스타일 플로어 스탠드 조명 2개(실버 1개, 블랙 1개)입니다. 두 개 모두 상·하단 조명 정상 점등 확인했습니다.`
+const FLOOR_LAMP_DESCRIPTION = `이케아 스타일 플로어 스탠드 조명 총 4개입니다. (미국 120V, 모두 정상 점등 확인)
+• 2구 스탠드(업라이트 + 독서등): 실버 1개, 블랙 1개
+• 1구 업라이트 스탠드: 블랙 1개, 실버 1개
+개별 구매(개당 $8) 또는 4개 일괄($25) 모두 가능합니다.`
+
+const DESK_LAMP_DESCRIPTION = `아이 책상이나 침대 협탁에 두기 좋은 스카이블루 컬러 구즈넥 스탠드입니다. 상단 로터리 스위치로 켜고 끄며 정상 점등 확인했습니다.`
+
+const RICE_COOKER_DESCRIPTION = `쿠쿠(CUCKOO) 6인용 IH 전기압력밥솥(모델 CRP-HF0610F, 미국 120V 정식 모델)입니다.
+
+[특징 및 상태]
+• 변압기 없이 미국 콘센트에 바로 꽂아 쓰는 120V 제품입니다.
+• 내솥 코팅 벗겨짐 없이 깨끗하며 정상 작동합니다(외관 생활 사용감 있음).`
+
+const KETTLE_DESCRIPTION = `COSORI 1.7L 투명 유리 전기 주전자(미국 120V)입니다. 작동 정상이며 생활 사용감 감안해 저렴히 올립니다.`
+
+const DRYING_RACK_DESCRIPTION = `이케아(IKEA) JÄLL 접이식 스탠드 빨래건조대 화이트 2개입니다. 접어서 보관하기 좋고 상태 깨끗합니다.`
 
 const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + Black Clover 캐디백)입니다.
 
@@ -406,15 +421,41 @@ const ITEM_UPDATES = {
     ],
     description: TABLE_DESCRIPTION,
   },
-  itm_012: {
+  itm_009: {
     rev: 1,
-    title: '이케아 2구 플로어 스탠드 조명 (2개)',
-    price: 15,
+    title: '이케아 JÄLL 접이식 빨래건조대 (2개)',
+    price: 10,
     originalPrice: null,
-    priceNote: '개당 $10 · 2개 일괄 $15',
+    priceNote: '개당 $6 · 2개 일괄 $10',
     artCount: 0,
-    images: [photo('items/itm_012/1.jpg'), photo('items/itm_012/2.jpg')],
+    images: [photo('items/itm_009/1.jpg'), photo('items/itm_009/2.jpg')],
+    description: DRYING_RACK_DESCRIPTION,
+  },
+  itm_012: {
+    rev: 2,
+    title: '이케아 플로어 스탠드 조명 (4개)',
+    price: 25,
+    originalPrice: null,
+    priceNote: '개당 $8 · 4개 일괄 $25',
+    artCount: 0,
+    images: [
+      photo('items/itm_012/1.jpg'),
+      photo('items/itm_012/2.jpg'),
+      photo('items/itm_012/3.jpg'),
+      photo('items/itm_012/4.jpg'),
+      photo('items/itm_012/5.jpg'),
+    ],
     description: FLOOR_LAMP_DESCRIPTION,
+  },
+  itm_013: {
+    rev: 1,
+    title: '스카이블루 구즈넥 책상 스탠드',
+    price: 5,
+    originalPrice: null,
+    priceNote: '미국 120V · 각도 조절 가능',
+    artCount: 0,
+    images: [photo('items/itm_013/1.jpg'), photo('items/itm_013/2.jpg')],
+    description: DESK_LAMP_DESCRIPTION,
   },
   itm_015: {
     rev: 5,
@@ -432,6 +473,16 @@ const ITEM_UPDATES = {
     ],
     description: PIANO_DESCRIPTION,
   },
+  itm_018: {
+    rev: 1,
+    title: '쿠쿠 IH 6인용 전기압력밥솥 (CRP-HF0610F)',
+    price: 65,
+    originalPrice: null,
+    priceNote: '미국 120V · IH 압력 · 내솥 깨끗',
+    artCount: 0,
+    images: [photo('items/itm_018/1.jpg'), photo('items/itm_018/2.jpg')],
+    description: RICE_COOKER_DESCRIPTION,
+  },
   itm_019: {
     rev: 2,
     title: '월마트 Mainstays 12컵 드립 커피머신',
@@ -445,6 +496,16 @@ const ITEM_UPDATES = {
       photo('items/itm_019/3.jpg'),
     ],
     description: COFFEE_DESCRIPTION,
+  },
+  itm_022: {
+    rev: 1,
+    title: 'COSORI 1.7L 유리 전기포트 (미국 120V)',
+    price: 8,
+    originalPrice: null,
+    priceNote: '미국 120V · 1.7L 대용량',
+    artCount: 0,
+    images: [photo('items/itm_022/1.jpg')],
+    description: KETTLE_DESCRIPTION,
   },
   itm_024: {
     rev: 1,
@@ -689,7 +750,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 6
+export const SEED_VERSION = 7
 
 export function seedData() {
   return {
