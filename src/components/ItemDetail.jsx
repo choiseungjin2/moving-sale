@@ -204,15 +204,6 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
                 </p>
               </div>
 
-              {settings.smokeFree ? (
-                <div className="mt-4 flex items-start gap-2 rounded-xl bg-sell-soft/70 px-3 py-2.5">
-                  <Icon name="leaf" className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sell" />
-                  <p className="text-[11.5px] leading-relaxed text-sell">
-                    비흡연 · 반려동물 없는 집에서 사용한 물건입니다.
-                  </p>
-                </div>
-              ) : null}
-
               <p className="mt-4 text-[10.5px] leading-relaxed text-ink-soft/70">
                 사진은 실물과 다를 수 있어요. 픽업 전 상태 확인을 원하시면 문의 문구에 적어 주세요.
               </p>
