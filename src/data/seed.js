@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (43 items) from the user's
+// Seed content: the real moving-sale list (45 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -64,6 +64,8 @@ const RAW = [
   [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
   [42, 'Schwinn Cyclone Max 자전거 플로어 펌프', '스포츠', 'box', 4, false],
   [43, 'Snow Buddies 36인치 눈썰매 (2개)', '스포츠', 'box', 3, false],
+  [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
+  [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -273,6 +275,18 @@ const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화�
 const BIKE_PUMP_DESCRIPTION = `Schwinn Cyclone Max 고압 자전거 스탠드 펌프(SW79761TG)입니다. 제품 택도 떼지 않은 새 상품급 컨디션이며 최대 160 PSI, 슈레더·프레스타 듀얼 헤드, 압력 게이지, 공·튜브용 어댑터 내장되어 있습니다.`
 
 const SLED_DESCRIPTION = `코스트코 Snow Buddies 36인치(약 91cm) 폼 눈썰매 2개(펭귄·레서판다)입니다. 바닥 비닐/라벨 그대로 붙어 있는 거의 새 제품이며 손잡이·끌줄 모두 튼튼합니다(3세 이상, 최대 68kg).`
+
+const LODGE_SKILLET_DESCRIPTION = `미국 정품 롯지(Lodge) 12인치 무쇠 주물팬(모델 10SK, Made in USA)입니다.
+
+[특징 및 상태]
+• 시즈닝이 아주 잘 들여서 바로 스테이크·전·오븐 요리 쓰기 좋습니다.
+• 손잡이 실리콘/패브릭 커버 포함, 묵직하고 평생 쓰는 제품입니다.`
+
+const DUTCH_OVEN_DESCRIPTION = `다크 그린 컬러에 크리스마스 트리 양각 뚜껑과 골드 손잡이가 포인트인 에나멜 주물 냄비(더치오븐)입니다.
+
+[특징 및 상태]
+• 내부 아이보리 에나멜 코팅에 긁힘이나 착색 없이 거의 새 제품처럼 깨끗합니다.
+• 찌개·스튜·수육 등 보온이 필요한 요리에 좋고 테이블에 그대로 올려도 예쁩니다.`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -484,16 +498,16 @@ const ITEM_UPDATES = {
     description: HOWIZ_DRAWER_DESCRIPTION,
   },
   itm_031: {
-    rev: 1,
+    rev: 2,
     title: '이케아 ALEX 도어 수납장 / 협탁 (2개)',
     price: 35,
     originalPrice: null,
     priceNote: '개당 $20 · 2개 일괄 $35',
     artCount: 0,
     images: [
-      photo('items/itm_031/1.jpg'),
-      photo('items/itm_031/2.jpg'),
       photo('items/itm_031/3.jpg'),
+      photo('items/itm_031/2.jpg'),
+      photo('items/itm_031/1.jpg'),
     ],
     description: ALEX_CABINET_DESCRIPTION,
   },
@@ -617,6 +631,36 @@ const ITEM_UPDATES = {
     ],
     description: SLED_DESCRIPTION,
   },
+  itm_044: {
+    rev: 1,
+    title: 'Lodge 12인치 주물 스킬렛 (10SK)',
+    category: '주방',
+    price: 15,
+    originalPrice: null,
+    priceNote: 'Made in USA · 시즈닝 완료',
+    artCount: 0,
+    images: [
+      photo('items/itm_044/1.jpg'),
+      photo('items/itm_044/2.jpg'),
+      photo('items/itm_044/3.jpg'),
+    ],
+    description: LODGE_SKILLET_DESCRIPTION,
+  },
+  itm_045: {
+    rev: 1,
+    title: '크리스마스 트리 에나멜 주물 냄비 (더치오븐)',
+    category: '주방',
+    price: 15,
+    originalPrice: null,
+    priceNote: '골드 노브 · 내부 코팅 깨끗',
+    artCount: 0,
+    images: [
+      photo('items/itm_045/1.jpg'),
+      photo('items/itm_045/2.jpg'),
+      photo('items/itm_045/3.jpg'),
+    ],
+    description: DUTCH_OVEN_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -645,7 +689,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 5
+export const SEED_VERSION = 6
 
 export function seedData() {
   return {
