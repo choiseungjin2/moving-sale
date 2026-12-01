@@ -171,9 +171,9 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
   itm_006: {
-    rev: 2,
+    rev: 3,
     title: '삼성 55인치 커브드 4K UHD 스마트 TV (UN55KU650DF)',
-    price: 100,
+    price: 60,
     originalPrice: null,
     priceNote: '스탠드 · 한국어 삼성 리모컨 · 전원선 포함',
     artCount: 0,
@@ -217,9 +217,9 @@ const ITEM_UPDATES = {
     description: TABLE_DESCRIPTION,
   },
   itm_015: {
-    rev: 4,
+    rev: 5,
     title: 'Donner DDP-60 88건반 전자피아노 (전용 의자 포함)',
-    price: 140,
+    price: 100,
     originalPrice: null,
     priceNote: '전용 벤치 의자 · 3페달 유닛 포함',
     artCount: 0,
@@ -294,12 +294,12 @@ const ITEM_UPDATES = {
     description: CAMP_CHAIR_DESCRIPTION,
   },
   itm_040: {
-    rev: 1,
+    rev: 2,
     title: '마이크로 맥시 디럭스(Micro Maxi Deluxe) 킥보드 2대',
     category: '유아/완구',
-    price: 50,
+    price: 70,
     originalPrice: null,
-    priceNote: '2대 일괄 $50 (개당 $25 · 1대만 구매 시 $30)',
+    priceNote: '개당 $35 · 2대 일괄 $70',
     artCount: 0,
     images: [
       photo('items/itm_040/1.jpg'),
