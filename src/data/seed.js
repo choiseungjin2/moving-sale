@@ -226,6 +226,17 @@ const IRON_DESCRIPTION = `이케아(IKEA) 다리미판, Sunbeam Turbo Steam Mast
 [상태]
 • 전반적으로 깔끔하고 모두 정상 작동합니다.`
 
+const DESK_SET_DESCRIPTION = `이케아(IKEA) LINNMON 화이트 1인 책상과 파스텔블루 의자 세트입니다. (신품 세트 참고가 약 $90)
+
+[특징 및 구성]
+• 책상: IKEA LINNMON 화이트 상판 + 화이트 스틸 다리 (라벨 확인)
+• 의자: 파스텔블루 쉘 + 화이트 스틸 프레임 의자 1개
+• 아이 공부방이나 재택용 서브 책상으로 딱 좋은 크기입니다.
+
+[상태]
+• 기능·구조 튼튼하며 사용에 문제 없습니다.
+• 책상 상판 가운데 작은 스티커/까짐 자국과 앞면 모서리 연필 자국 등 생활 사용감이 있어 가격에 반영했습니다(사진 참고).`
+
 const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 가열식 스팀 가습기 (LVHD3001W, 미국 120V / 500W)입니다.
 
 [주요 스펙]
@@ -306,6 +317,23 @@ const ITEM_UPDATES = {
       photo('items/itm_007/4.jpg'),
     ],
     description: PRINTER_DESCRIPTION,
+  },
+  itm_010: {
+    rev: 1,
+    title: '이케아 LINNMON 1인 책상 · 의자 세트',
+    category: '대형가구',
+    price: 25,
+    originalPrice: null,
+    priceNote: '책상(LINNMON) + 의자 세트 일괄',
+    artCount: 0,
+    images: [
+      photo('items/itm_010/1.jpg'),
+      photo('items/itm_010/2.jpg'),
+      photo('items/itm_010/3.jpg'),
+      photo('items/itm_010/4.jpg'),
+      photo('items/itm_010/5.jpg'),
+    ],
+    description: DESK_SET_DESCRIPTION,
   },
   itm_011: {
     rev: 4,
