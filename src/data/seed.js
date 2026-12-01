@@ -248,10 +248,10 @@ const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 
 [상태]
 • 외관 깔끔하며 정상 작동합니다. (2020년식 연식 감안해 가격 책정)`
 
-const FLOOR_LAMP_DESCRIPTION = `이케아 스타일 플로어 스탠드 조명 총 4개입니다. (미국 120V, 모두 정상 점등 확인)
-• 2구 스탠드(업라이트 + 독서등): 실버 1개, 블랙 1개
-• 1구 업라이트 스탠드: 블랙 1개, 실버 1개
-개별 구매(개당 $8) 또는 4개 일괄($25) 모두 가능합니다.`
+const FLOOR_LAMP_DESCRIPTION = `이케아 스타일 플로어 스탠드 조명 총 3개입니다. (미국 120V, 모두 정상 점등 확인)
+• 2구 스탠드(상단 업라이트 + 하단 독서등): 실버 1개, 블랙 1개
+• 1구 업라이트 스탠드: 블랙 1개
+개별 구매(개당 $8) 또는 3개 일괄($20) 모두 가능합니다.`
 
 const DESK_LAMP_DESCRIPTION = `아이 책상이나 침대 협탁에 두기 좋은 스카이블루 컬러 구즈넥 스탠드입니다. 상단 로터리 스위치로 켜고 끄며 정상 점등 확인했습니다.`
 
@@ -302,6 +302,12 @@ const DUTCH_OVEN_DESCRIPTION = `다크 그린 컬러에 크리스마스 트리 �
 const VASE_DESCRIPTION = `2025년산 이케아 유리 꽃병 2개 세트(오렌지 버블 505.837.12, 투명 플루티드 PÅDRAG 104.709.91)입니다. 거의 새 것처럼 깨끗합니다.`
 
 const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코프(blåskov) 3인용 패브릭 소파입니다. 쿠션 옆면 솔기 뜯어진 부분이 있어 소파 커버를 씌우거나 수선해 쓰실 분께 무료로 나눕니다.`
+
+const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 2930, 55.6 × 38.7 × 65.1cm)입니다. 반투명 서랍 3칸 모두 여닫힘 부드럽고 안팎 깨끗합니다.`
+
+const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/23~1/26) 조건입니다.`
+
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건입니다.`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -432,11 +438,11 @@ const ITEM_UPDATES = {
     description: DRYING_RACK_DESCRIPTION,
   },
   itm_012: {
-    rev: 2,
-    title: '이케아 플로어 스탠드 조명 (4개)',
-    price: 25,
+    rev: 3,
+    title: '이케아 플로어 스탠드 조명 (3개)',
+    price: 20,
     originalPrice: null,
-    priceNote: '개당 $8 · 4개 일괄 $25',
+    priceNote: '개당 $8 · 3개 일괄 $20',
     artCount: 0,
     images: [
       photo('items/itm_012/1.jpg'),
@@ -548,6 +554,30 @@ const ITEM_UPDATES = {
     ],
     description: DYSON_DESCRIPTION,
   },
+  itm_028: {
+    rev: 1,
+    title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
+    price: 120,
+    originalPrice: null,
+    priceNote: '매트리스·침대커버 포함 · 대형 픽업(1/23~26)',
+    artCount: 0,
+    images: [photo('items/itm_028/1.jpg'), photo('items/itm_028/2.jpg')],
+    description: KURA_BED_DESCRIPTION,
+  },
+  itm_029: {
+    rev: 1,
+    title: 'Sterilite 와이드 3단 서랍장',
+    price: 8,
+    originalPrice: null,
+    priceNote: '55.6 × 38.7 × 65.1cm · 깨끗',
+    artCount: 0,
+    images: [
+      photo('items/itm_029/1.jpg'),
+      photo('items/itm_029/2.jpg'),
+      photo('items/itm_029/3.jpg'),
+    ],
+    description: STERILITE_CART_DESCRIPTION,
+  },
   itm_030: {
     rev: 1,
     title: '한샘 하우즈(HANSSEM HOWIZ) 4단 서랍장',
@@ -571,6 +601,16 @@ const ITEM_UPDATES = {
       photo('items/itm_031/1.jpg'),
     ],
     description: ALEX_CABINET_DESCRIPTION,
+  },
+  itm_032: {
+    rev: 1,
+    title: '코스트코 퀸사이즈 침대 풀세트 (매트리스+박스+프레임)',
+    price: 90,
+    originalPrice: null,
+    priceNote: '매트리스·박스스프링·스틸프레임·커버 일괄',
+    artCount: 0,
+    images: [photo('items/itm_032/1.jpg'), photo('items/itm_032/2.jpg')],
+    description: QUEEN_BED_SET_DESCRIPTION,
   },
   itm_033: {
     rev: 1,
@@ -784,7 +824,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 9
+export const SEED_VERSION = 10
 
 export function seedData() {
   return {
