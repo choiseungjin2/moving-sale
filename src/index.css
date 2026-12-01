@@ -1,0 +1,167 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", "Noto Sans CJK KR",
+    "Noto Color Emoji", system-ui, sans-serif;
+
+  --color-paper: #faf7f2;
+  --color-paper-2: #f2ece2;
+  --color-ink: #211d19;
+  --color-ink-soft: #6b6257;
+  --color-line: #e7dfd2;
+
+  --color-sell: #2f7d5b;
+  --color-sell-soft: #e6f2ec;
+  --color-reserve: #cf7a16;
+  --color-reserve-soft: #fdf1de;
+  --color-sold: #8a8378;
+  --color-sold-soft: #eeeeeb;
+
+  --color-accent: #c2683f;
+  --color-accent-soft: #f7e9e1;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-paper text-ink antialiased;
+    font-feature-settings: "tnum" on;
+  }
+  ::selection {
+    background: #f3d9c9;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-4 sm:px-6;
+  }
+
+  .pill {
+    @apply inline-flex items-center gap-1 rounded-full border border-line bg-white/80 px-2.5 py-1 text-[11.5px] font-medium text-ink-soft;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-line bg-white px-3 py-2.5 text-[14px] text-ink shadow-[0_1px_0_rgba(0,0,0,0.02)] outline-none transition
+      placeholder:text-ink-soft/60 focus:border-accent/70 focus:ring-4 focus:ring-accent/10;
+  }
+
+  .label {
+    @apply mb-1.5 block text-[12px] font-semibold text-ink-soft;
+  }
+
+  .btn {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl px-3.5 py-2.5 text-[13px] font-semibold transition
+      disabled:cursor-not-allowed disabled:opacity-50 active:scale-[0.985];
+  }
+
+  .btn-primary {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl bg-ink px-3.5 py-2.5 text-[13px] font-semibold text-white
+      transition hover:bg-black active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-soft {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-xl border border-line bg-white px-3.5 py-2.5 text-[13px]
+      font-semibold text-ink transition hover:bg-paper-2 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .btn-ghost {
+    @apply inline-flex cursor-pointer items-center justify-center gap-1.5 rounded-lg px-2.5 py-1.5 text-[12.5px] font-semibold text-ink-soft
+      transition hover:bg-paper-2 hover:text-ink;
+  }
+
+  .card {
+    @apply rounded-2xl border border-line bg-white;
+  }
+}
+
+@layer utilities {
+  .no-scrollbar {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .safe-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+}
+
+@keyframes ms-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ms-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ms-sheet {
+  from {
+    transform: translateY(100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes ms-toast {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 10px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+}
+@keyframes ms-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  25% {
+    transform: translateX(-6px);
+  }
+  75% {
+    transform: translateX(6px);
+  }
+}
+
+.anim-fade {
+  animation: ms-fade 0.18s ease-out both;
+}
+.anim-rise {
+  animation: ms-rise 0.22s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.anim-sheet {
+  animation: ms-sheet 0.26s cubic-bezier(0.2, 0.8, 0.3, 1) both;
+}
+.anim-toast {
+  animation: ms-toast 0.2s ease-out both;
+}
+.anim-shake {
+  animation: ms-shake 0.32s ease-in-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade,
+  .anim-rise,
+  .anim-sheet,
+  .anim-toast,
+  .anim-shake {
+    animation: none;
+  }
+}

@@ -1,0 +1,137 @@
+import { DEFAULT_SETTINGS, seedData } from '../data/seed.js'
+
+const KEY = 'moving-sale.data.v2'
+
+const clone = (value) => JSON.parse(JSON.stringify(value))
+
+/** Fill in anything a hand-made / older JSON file might be missing. */
+export function normalizeData(input) {
+  const base = seedData()
+  if (!input || typeof input !== 'object') return base
+
+  const settings = { ...DEFAULT_SETTINGS, ...(input.settings || {}) }
+  const items = Array.isArray(input.items) ? input.items : base.items
+
+  const cleaned = items
+    .filter((item) => item && typeof item === 'object')
+    .map((item, index) => ({
+      id: String(item.id || `itm_${Date.now()}_${index}`),
+      no: Number(item.no) || index + 1,
+      title: String(item.title || '이름 없는 물건'),
+      category: String(item.category || '기타'),
+      price:
+        item.price === null || item.price === undefined || item.price === ''
+          ? null
+          : Number(item.price) || 0,
+      priceNote: typeof item.priceNote === 'string' ? item.priceNote : '',
+      originalPrice:
+        item.originalPrice === null || item.originalPrice === undefined || item.originalPrice === ''
+          ? null
+          : Number(item.originalPrice) || null,
+      status: ['selling', 'reserved', 'sold'].includes(item.status) ? item.status : 'selling',
+      art: typeof item.art === 'string' ? item.art : 'box',
+      artCount: Math.max(0, Math.min(6, Number(item.artCount ?? 1) || 0)),
+      images: Array.isArray(item.images) ? item.images.filter((u) => typeof u === 'string' && u.trim()) : [],
+      views: Math.max(0, Number(item.views) || 0),
+      pickupStart: item.pickupStart || null,
+      pickupEnd: item.pickupEnd || null,
+      createdAt: item.createdAt || new Date().toISOString().slice(0, 10),
+      description: String(item.description || ''),
+    }))
+
+  return {
+    version: 2,
+    updatedAt: input.updatedAt || new Date().toISOString(),
+    settings,
+    items: cleaned,
+  }
+}
+
+export function loadData() {
+  try {
+    const raw = localStorage.getItem(KEY)
+    if (raw) return normalizeData(JSON.parse(raw))
+  } catch (error) {
+    console.warn('[moving-sale] 저장된 데이터를 읽지 못했습니다. 기본 데이터로 시작합니다.', error)
+  }
+  return seedData()
+}
+
+export function saveData(data) {
+  try {
+    localStorage.setItem(KEY, JSON.stringify(data))
+    return true
+  } catch (error) {
+    console.warn('[moving-sale] 저장에 실패했습니다.', error)
+    return false
+  }
+}
+
+export function clearSaved() {
+  try {
+    localStorage.removeItem(KEY)
+  } catch {
+    /* ignore */
+  }
+}
+
+export function downloadJson(data, fileName) {
+  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' })
+  const url = URL.createObjectURL(blob)
+  const a = document.createElement('a')
+  a.href = url
+  a.download = fileName || `moving-sale-${new Date().toISOString().slice(0, 10)}.json`
+  document.body.appendChild(a)
+  a.click()
+  a.remove()
+  setTimeout(() => URL.revokeObjectURL(url), 2000)
+}
+
+export function readJsonFile(file) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader()
+    reader.onload = () => {
+      try {
+        resolve(normalizeData(JSON.parse(String(reader.result))))
+      } catch (error) {
+        reject(error)
+      }
+    }
+    reader.onerror = () => reject(reader.error)
+    reader.readAsText(file)
+  })
+}
+
+export function storageBytes() {
+  try {
+    const raw = localStorage.getItem(KEY) || ''
+    return new Blob([raw]).size
+  } catch {
+    return 0
+  }
+}
+
+export function copyText(text) {
+  if (navigator.clipboard && window.isSecureContext) {
+    return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text))
+  }
+  return Promise.resolve(fallbackCopy(text))
+}
+
+function fallbackCopy(text) {
+  const area = document.createElement('textarea')
+  area.value = text
+  area.setAttribute('readonly', '')
+  area.style.position = 'fixed'
+  area.style.top = '-1000px'
+  document.body.appendChild(area)
+  area.select()
+  try {
+    document.execCommand('copy')
+  } catch {
+    /* ignore */
+  }
+  area.remove()
+}
+
+export { KEY as STORAGE_KEY, clone }
