@@ -10,6 +10,9 @@ export function normalizeData(input) {
   if (!input || typeof input !== 'object') return base
 
   const settings = { ...DEFAULT_SETTINGS, ...(input.settings || {}) }
+  // A saved copy from before the open-chat link existed has an empty value;
+  // fill it from the default so the inquiry button works for everyone.
+  if (!String(settings.kakaoUrl || '').trim()) settings.kakaoUrl = DEFAULT_SETTINGS.kakaoUrl
   const items = Array.isArray(input.items) ? input.items : base.items
 
   const cleaned = items

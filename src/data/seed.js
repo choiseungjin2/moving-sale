@@ -14,7 +14,7 @@ export const DEFAULT_SETTINGS = {
   pickupOnly: true,
   smokeFree: true,
   paymentMethods: 'Zelle / Venmo',
-  kakaoUrl: '',
+  kakaoUrl: 'https://open.kakao.com/o/sc4i4AZi',
   contactEmail: '',
   // Admin login is checked by the server (ADMIN_PIN / api/state.js); no PIN is
   // kept in the bundle. This field is only a fallback for a local copy run
