@@ -90,6 +90,8 @@ const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. �
 
 const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 오크 우드)입니다. 전용 벤치 의자까지 함께 드립니다.
 
+• 구성품: 피아노 본체 · 전용 벤치 의자 · 3페달 유닛(소프트/소스테누토/서스테인) · 정품 110V 전원 어댑터
+
 [주요 스펙 (Donner DDP-60)]
 • 건반: 88건반 풀사이즈 세미웨이티드 (터치 감응)
 • 음원: 128동시발음 · 128가지 음색 · 83가지 리듬 · 47곡 데모 · 8가지 리버브
@@ -174,7 +176,7 @@ const ITEM_UPDATES = {
     description: TABLE_DESCRIPTION,
   },
   itm_015: {
-    rev: 3,
+    rev: 4,
     title: 'Donner DDP-60 88건반 전자피아노 (전용 의자 포함)',
     price: 140,
     originalPrice: null,
@@ -185,6 +187,7 @@ const ITEM_UPDATES = {
       photo('items/itm_015/2.jpg'),
       photo('items/itm_015/3.jpg'),
       photo('items/itm_015/4.jpg'),
+      photo('items/itm_015/5.jpg'),
     ],
     description: PIANO_DESCRIPTION,
   },
