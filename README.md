@@ -6,7 +6,7 @@ Next.js 없이 **Vite + React + Tailwind CSS**로 만든 정적 사이트라 Git
 - 목록: 상태 필터(전체·판매중·예약중·판매완료), 검색, 4:3 카드 그리드
 - 상세: 사진 슬라이드(썸네일), 설명, 픽업 기간·지역, 결제 수단, 문의 시트(오픈카톡·문구 복사·링크 복사)
 - 관리자(`/#/admin`): PIN 잠금, 매물 추가·수정·삭제, 상태 변경, 픽업 기간/사이트 설정, JSON 내보내기·불러오기
-- 데이터: 매물은 브라우저 `localStorage`(JSON 백업), 예약·대기·일괄 양도 신청은 서버(Upstash Redis) 공유
+- 데이터: 매물은 브라우저 `localStorage`(JSON 백업), 예약·대기 신청은 서버(Upstash Redis) 공유
 
 ## 시작하기
 
@@ -53,33 +53,33 @@ Node 20+ 를 권장합니다.
 
 ```
 src/
-  App.jsx                 해시 라우팅 (#/, #/item/:id, #/admin), 공유 상태 폴링, 예약·대기·일괄양도 신청
+  App.jsx                 해시 라우팅 (#/, #/item/:id, #/admin), 공유 상태 폴링, 예약·대기 신청
   components/
-    HomePage.jsx          헤더·히어로·일괄 양도 배너·필터바·카드 그리드
+    HomePage.jsx          헤더·히어로·필터바·카드 그리드
     ItemDetail.jsx        상세 모달(사진 슬라이드, 안내, 예약/대기 폼)
     ContactSheet.jsx      문의 시트(오픈채팅/복사/안내)
-    AdminPage.jsx         PIN 잠금, 매물 편집, 예약·대기·일괄양도 관리, 설정, JSON 관리
+    AdminPage.jsx         PIN 잠금, 매물 편집, 예약·대기 관리(과거 일괄 양도 신청이 남아 있으면 함께 표시), 설정, JSON 관리
     ItemArt.jsx           외부 이미지 없이 쓰는 SVG 일러스트 17종
     ui.jsx                아이콘·배지·모달·토스트·폼 요소
   data/seed.js            초기 매물 + 기본 설정
   lib/sale.js             상태·가격·날짜·픽업 표기 유틸
   lib/storage.js          localStorage 저장, JSON 내보내기/불러오기, 클립보드
-  lib/api.js              /api/state 클라이언트 (예약·대기·일괄양도)
+  lib/api.js              /api/state 클라이언트 (예약·대기)
 api/
   state.js                Vercel 서버리스 함수 — Upstash Redis(무료)에 공유 상태 저장
 ```
 
-## 실시간 예약 · 대기 · 일괄 양도
+## 실시간 예약 · 대기
 
-예약·대기·일괄 양도 신청은 서버(`/api/state`)에 저장되어 모든 방문자가 같은 상태를 봅니다.
+예약·대기 신청은 서버(`/api/state`)에 저장되어 모든 방문자가 같은 상태를 봅니다.
 매물 정보(제목·가격·사진)는 계속 `src/data/seed.js` + 관리자 화면이 담당합니다.
 
 - `GET /api/state` — 공개: 품목별 `status`(`available|reserved|sold`), `waitlistCount`만 노출 (연락처 비공개)
-- `GET /api/state` + `X-Admin-Pin` — 관리자: 예약자·대기자 이름/연락처, 일괄 양도 신청 목록
+- `GET /api/state` + `X-Admin-Pin` — 관리자: 예약자·대기자 이름/연락처 목록
 - `POST /api/state`
   - `{ action: 'reserve', itemId, name, contact, note }` → 이미 예약중이면 `409`
   - `{ action: 'waitlist', itemId, name, contact, note }`
-  - `{ action: 'bulk_request', bundleType: 'household'|'with_car', name, contact, note }`
+  - ~~`bulk_request`~~ — 2026-12부로 일괄 양도 접수 중단(UI 제거). `api/state.js`에는 기존 신청 정리용으로 남겨 둠.
   - 관리자(`adminPin`): `promote_waitlist` · `cancel_reservation` · `mark_sold` · `reopen` · `remove_bulk` · `complete_bulk` · `reset_item`
 
 ### 환경 변수
@@ -92,4 +92,4 @@ Vercel Marketplace에서 Upstash for Redis(무료)를 프로젝트에 Connect하
 샘플은 외부 이미지 대신 SVG 일러스트(`ItemArt`)를 씁니다. 실제 사진이 생기면 관리자에서 **사진 URL** 을 한 줄에 하나씩 넣으면 일러스트 뒤에 함께 표시되고, 장수 배지와 슬라이드에 자동 반영됩니다.
 
 ### 나중에 백엔드 붙이기
-예약·대기·일괄양도는 이미 `lib/api.js` → `api/state.js`(Redis)로 분리되어 있어, 매물 목록까지 서버로 옮기려면 `lib/storage.js` 의 `loadData`/`saveData` 를 같은 방식으로 바꾸면 됩니다.
+예약·대기는 이미 `lib/api.js` → `api/state.js`(Redis)로 분리되어 있어, 매물 목록까지 서버로 옮기려면 `lib/storage.js` 의 `loadData`/`saveData` 를 같은 방식으로 바꾸면 됩니다.

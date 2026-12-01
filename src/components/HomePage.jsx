@@ -1,5 +1,5 @@
 import { useMemo, useState } from 'react'
-import { Field, Icon, Modal, Segmented, StatusBadge, StatusChip } from './ui.jsx'
+import { Icon, StatusBadge, StatusChip } from './ui.jsx'
 import ItemArt from './ItemArt.jsx'
 import {
   itemBadge,
@@ -13,7 +13,6 @@ import {
   SORT_RANK,
   compact,
 } from '../lib/sale.js'
-import { errorText } from '../lib/api.js'
 
 /* ------------------------------------------------------------------ header */
 
@@ -144,194 +143,6 @@ export function Hero({ settings, counts }) {
           </dl>
         </div>
       </div>
-    </section>
-  )
-}
-
-/* ------------------------------------------------------------- bulk transfer */
-
-const BULK_TYPES = [
-  { value: 'household', label: '살림 전체 (차량 제외)' },
-  { value: 'with_car', label: '차량(2018 HR-V) 포함' },
-]
-
-function BulkRequestModal({ open, onClose, onSubmit }) {
-  const [bundleType, setBundleType] = useState('household')
-  const [name, setName] = useState('')
-  const [contact, setContact] = useState('')
-  const [note, setNote] = useState('')
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [sent, setSent] = useState(false)
-
-  const close = () => {
-    onClose()
-    setSent(false)
-    setError('')
-  }
-
-  const submit = async (event) => {
-    event.preventDefault()
-    if (!name.trim()) {
-      setError('이름(닉네임)을 입력해 주세요.')
-      return
-    }
-    if (contact.trim().length < 2) {
-      setError('오픈카톡 ID나 전화번호를 입력해 주세요.')
-      return
-    }
-    setBusy(true)
-    setError('')
-    const result = await onSubmit({
-      bundleType,
-      name: name.trim(),
-      contact: contact.trim(),
-      note: note.trim(),
-    })
-    setBusy(false)
-    if (!result?.ok) {
-      setError(errorText(result))
-      return
-    }
-    setSent(true)
-  }
-
-  return (
-    <Modal open={open} onClose={close} className="max-w-md rounded-t-3xl bg-white p-5 sm:rounded-3xl">
-      {sent ? (
-        <div className="text-center">
-          <span className="mx-auto grid h-12 w-12 place-items-center rounded-2xl bg-sell-soft text-sell">
-            <Icon name="check" className="h-6 w-6" />
-          </span>
-          <h3 className="mt-3 text-[17px] font-extrabold">일괄 양도 신청을 접수했어요</h3>
-          <p className="mt-1.5 text-[12.5px] leading-relaxed text-ink-soft">
-            남겨 주신 연락처로 판매자가 확인 후 연락드립니다. 12/15까지 일괄 양도 신청을 먼저 보고, 이후 개별
-            예약 순서대로 진행합니다.
-          </p>
-          <button type="button" onClick={close} className="btn-primary mt-4 w-full">
-            확인
-          </button>
-        </div>
-      ) : (
-        <form onSubmit={submit}>
-          <div className="flex items-start justify-between gap-3">
-            <div>
-              <h3 className="text-[17px] font-extrabold tracking-tight">일괄 양도 신청</h3>
-              <p className="mt-1 text-[12px] leading-relaxed text-ink-soft">
-                <b className="text-ink">~12/15 일괄 양도 우선</b> · 미성사 시 12/16부터 개별 예약을 순서대로
-                확정합니다.
-              </p>
-            </div>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="닫기"
-              className="grid h-8 w-8 shrink-0 cursor-pointer place-items-center rounded-full text-ink-soft hover:bg-paper-2 hover:text-ink"
-            >
-              <Icon name="close" className="h-4 w-4" />
-            </button>
-          </div>
-
-          <div className="mt-4 space-y-2.5">
-            <Field label="어떤 범위로 일괄 양도하시겠어요?">
-              <Segmented value={bundleType} onChange={setBundleType} options={BULK_TYPES} />
-            </Field>
-            <p className="rounded-lg bg-paper px-2.5 py-2 text-[11px] leading-relaxed text-ink-soft">
-              {bundleType === 'with_car'
-                ? '살림 전체 + 2018 Honda HR-V LX(80,500 mi)까지 한 번에 넘기는 신청입니다.'
-                : '가전·가구·생활용품 등 살림 전체를 한 번에 넘기는 신청입니다. 차량은 포함되지 않습니다.'}
-            </p>
-
-            <div className="grid grid-cols-2 gap-2">
-              <Field label="이름 / 닉네임">
-                <input
-                  value={name}
-                  onChange={(event) => setName(event.target.value)}
-                  maxLength={40}
-                  placeholder="예) 박민수"
-                  className="input py-2 text-[13px]"
-                  autoFocus
-                />
-              </Field>
-              <Field label="연락처">
-                <input
-                  value={contact}
-                  onChange={(event) => setContact(event.target.value)}
-                  maxLength={80}
-                  placeholder="오픈카톡 ID / 전화번호"
-                  className="input py-2 text-[13px]"
-                />
-              </Field>
-            </div>
-
-            <Field label="한마디 (선택)">
-              <input
-                value={note}
-                onChange={(event) => setNote(event.target.value)}
-                maxLength={300}
-                placeholder="픽업 가능 일정, 궁금한 점"
-                className="input py-2 text-[13px]"
-              />
-            </Field>
-
-            {error ? <p className="text-[11.5px] font-semibold text-red-600">{error}</p> : null}
-
-            <button
-              type="submit"
-              disabled={busy}
-              className="w-full rounded-xl bg-accent py-3 text-[13.5px] font-bold text-white transition hover:brightness-95 active:scale-[0.99] disabled:opacity-60"
-            >
-              {busy ? '신청 중…' : '일괄 양도 신청하기'}
-            </button>
-            <p className="text-center text-[10.5px] leading-relaxed text-ink-soft/80">
-              연락처는 판매자만 확인합니다.
-            </p>
-          </div>
-        </form>
-      )}
-    </Modal>
-  )
-}
-
-export function BulkBanner({ shared, sharedOn, onBulkRequest }) {
-  const [open, setOpen] = useState(false)
-  const totals = shared?.bulkCounts || { household: 0, with_car: 0 }
-  const total = (Number(totals.household) || 0) + (Number(totals.with_car) || 0)
-
-  return (
-    <section className="wrap mt-3 sm:mt-4">
-      <div className="overflow-hidden rounded-2xl border border-accent/25 bg-accent-soft/70 px-4 py-3.5 sm:px-5 sm:py-4">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="min-w-0 flex-1">
-            <p className="flex items-center gap-1.5 text-[10.5px] font-extrabold uppercase tracking-[0.16em] text-accent">
-              <Icon name="package" className="h-3 w-3" />
-              일괄 양도 우선
-            </p>
-            <p className="mt-1 text-[13.5px] font-extrabold leading-snug text-ink sm:text-[14.5px]">
-              ~12/15 일괄 양도 우선 · 이후 개별 확정
-            </p>
-            <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">
-              살림 전체를 한 번에 넘기는 분을 먼저 봅니다. 차량 포함 여부를 골라 신청하세요. 개별 품목은
-              예약·대기로 신청해 두시면 순서대로 연락드려요.
-              {sharedOn && total > 0 ? (
-                <span className="ml-1 font-semibold text-accent">현재 일괄 신청 {total}건</span>
-              ) : null}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={() => setOpen(true)}
-            disabled={!sharedOn}
-            className="shrink-0 rounded-xl bg-accent px-4 py-2.5 text-[12.5px] font-bold text-white transition hover:brightness-95 active:scale-[0.99] disabled:opacity-50"
-          >
-            일괄 양도 신청하기
-          </button>
-        </div>
-      </div>
-
-      {sharedOn ? (
-        <BulkRequestModal open={open} onClose={() => setOpen(false)} onSubmit={onBulkRequest} />
-      ) : null}
     </section>
   )
 }
@@ -494,7 +305,7 @@ export function ItemCard({ item, settings }) {
 
 /* ------------------------------------------------------------------- home */
 
-export default function HomePage({ data, filter, setFilter, query, setQuery, shared, sharedOn, onBulkRequest }) {
+export default function HomePage({ data, filter, setFilter, query, setQuery }) {
   const { settings, items } = data
 
   const counts = useMemo(
@@ -520,7 +331,6 @@ export default function HomePage({ data, filter, setFilter, query, setQuery, sha
     <div className="min-h-screen pb-4">
       <SiteHeader settings={settings} />
       <Hero settings={settings} counts={counts} />
-      <BulkBanner shared={shared} sharedOn={sharedOn} onBulkRequest={onBulkRequest} />
       <FilterBar
         filter={filter}
         onFilter={setFilter}

@@ -667,8 +667,8 @@ function DataPanel({ data, onReplace, notify }) {
           </div>
         </dl>
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-relaxed text-ink-soft">
-          매물 정보는 이 브라우저에 저장되고, 예약·대기·일괄 양도 신청은 서버(Redis)에 저장되어 모든 방문자에게
-          같은 상태로 보입니다.
+          매물 정보는 이 브라우저에 저장되고, 예약·대기 신청은 서버(Redis)에 저장되어 모든 방문자에게 같은
+          상태로 보입니다.
         </p>
       </section>
     </div>
@@ -712,7 +712,7 @@ function RequestsPanel({ data, shared, sharedOn, onAction, onRefresh, notify }) 
   if (!sharedOn) {
     return (
       <section className="mt-4">
-        <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기 · 일괄 양도</h2>
+        <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기</h2>
         <p className="mt-3 rounded-xl border border-dashed border-line bg-white/70 px-4 py-6 text-center text-[12.5px] leading-relaxed text-ink-soft">
           실시간 저장소가 연결되지 않아 예약·대기 신청을 받을 수 없어요.
           <br />
@@ -729,9 +729,10 @@ function RequestsPanel({ data, shared, sharedOn, onAction, onRefresh, notify }) 
     <section className="mt-4 space-y-5">
       <div className="flex flex-wrap items-end justify-between gap-2">
         <div>
-          <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기 · 일괄 양도</h2>
+          <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기</h2>
           <p className="mt-0.5 text-[11.5px] text-ink-soft">
-            예약중 {reserved} · 대기 {waiting}명 · 일괄 양도 신청 {bulk.length}건
+            예약중 {reserved} · 대기 {waiting}명
+            {bulk.length ? ` · 일괄 양도 신청 ${bulk.length}건` : ''}
           </p>
         </div>
         <button type="button" onClick={() => onRefresh?.()} className="btn-soft">
@@ -853,14 +854,10 @@ function RequestsPanel({ data, shared, sharedOn, onAction, onRefresh, notify }) 
         </div>
       )}
 
-      <div>
-        <h3 className="text-[14px] font-extrabold tracking-tight">일괄 양도 신청 ({bulk.length})</h3>
-        <p className="mt-0.5 text-[11.5px] text-ink-soft">~12/15 일괄 양도 우선 · 이후 개별 확정</p>
-        {bulk.length === 0 ? (
-          <p className="mt-2 rounded-xl border border-dashed border-line bg-white/70 px-4 py-6 text-center text-[12px] text-ink-soft">
-            아직 일괄 양도 신청이 없어요.
-          </p>
-        ) : (
+      {bulk.length > 0 ? (
+        <div>
+          <h3 className="text-[14px] font-extrabold tracking-tight">일괄 양도 신청 ({bulk.length})</h3>
+          <p className="mt-0.5 text-[11.5px] text-ink-soft">~12/15 일괄 양도 우선 · 이후 개별 확정</p>
           <div className="mt-2 space-y-2">
             {bulk.map((row) => (
               <div key={row.id} className="card p-3">
@@ -907,8 +904,8 @@ function RequestsPanel({ data, shared, sharedOn, onAction, onRefresh, notify }) 
               </div>
             ))}
           </div>
-        )}
-      </div>
+        </div>
+      ) : null}
 
       <Confirm
         open={!!confirm}

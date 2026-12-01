@@ -165,21 +165,6 @@ export default function App() {
     [notify, refreshShared],
   )
 
-  const requestBulk = useCallback(
-    async (payload) => {
-      const result = await postAction({ action: 'bulk_request', ...payload })
-      if (result.ok) {
-        if (result.data) setShared(result.data)
-        await refreshShared()
-        notify('일괄 양도 신청을 접수했어요')
-      } else {
-        notify(errorText(result))
-      }
-      return result
-    },
-    [notify, refreshShared],
-  )
-
   const adminAction = useCallback(
     async (action, payload = {}) => {
       const result = await postAction({ action, adminPin: getAdminPin(), ...payload })
@@ -250,9 +235,6 @@ export default function App() {
         setFilter={setFilter}
         query={query}
         setQuery={setQuery}
-        shared={shared}
-        sharedOn={sharedOn}
-        onBulkRequest={requestBulk}
       />
 
       <ItemDetail
