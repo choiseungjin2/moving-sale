@@ -65,7 +65,7 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 8
 
 [구매 및 운행 이력]
 • 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 29,500 mi 운행
-• 보유 중 무사고 · 비흡연 · 반려동물 없는 가정 운행
+• 보유 중 무사고
 • Carfax 기준 미조치 리콜 0건 · VA 등록 2027-07-31까지 유효
 
 [주요 정비 이력 (Carfax 확인)]
@@ -76,7 +76,7 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 8
 
 참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
-const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다. (비흡연·반려동물 없는 가정 사용)
+const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다.
 
 [구성 안내]
 • 식탁 본체 (상태 양호)
@@ -84,7 +84,9 @@ const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. �
 
 [주요 스펙 (IKEA EKEDALEN)]
 • 크기: 길이 120 cm (확장 시 180 cm) × 폭 80 cm × 높이 75 cm (47¼" / 70⅞" × 31½" × 29½")
-• 다리가 모서리에 고정된 구조라 확장 시에도 의자 배치가 편합니다`
+• 다리가 모서리에 고정된 구조라 확장 시에도 의자 배치가 편합니다
+
+• 참고 신품가: 약 $299 (식탁 단품)`
 
 const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 오크 우드)입니다. 전용 벤치 의자까지 함께 드립니다.
 
@@ -93,24 +95,32 @@ const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 
 • 음원: 128동시발음 · 128가지 음색 · 83가지 리듬 · 47곡 데모 · 8가지 리버브
 • 기능: 내장 30W (15W × 2) 스테레오 스피커 · 메트로놈 · 녹음 · 듀얼 모드
 • 연결: 3페달 유닛 · 헤드폰 단자 · USB-MIDI · AUX IN
-• 크기/무게: 51.8" × 11.6" × 30.1" (약 131.5 × 29.5 × 76.4 cm) · 약 18.5 kg`
+• 크기/무게: 51.8" × 11.6" × 30.1" (약 131.5 × 29.5 × 76.4 cm) · 약 18.5 kg
+
+• 참고 신품가: 약 $400 (본체 기준, 의자 별도)`
 
 const KIDS_CHAIR_DESCRIPTION = `이케아 POÄNG 어린이용 암체어 2개입니다. 자작나무 프레임에 사파리 동물 패턴 쿠션이며, 커버는 분리해서 세탁기 세탁이 가능합니다. 팔걸이에 작은 스티커 2개 외 전체적으로 깔끔합니다.
 
 [주요 스펙 (IKEA POÄNG Kid's)]
 • 권장 연령: 만 3~6세
-• 크기: 폭 47 × 깊이 56 × 높이 68 cm (좌석 높이 24 cm)`
+• 크기: 폭 47 × 깊이 56 × 높이 68 cm (좌석 높이 24 cm)
 
-const GYM_BALL_DESCRIPTION = `홈트레이닝·스트레칭용 짐볼입니다. 사용에 따른 생활 스크래치가 있으나 바람 빠짐이나 기능 이상은 없습니다.`
+• 참고 신품가: 개당 $69.99 (2개 약 $140)`
+
+const GYM_BALL_DESCRIPTION = `홈트레이닝·스트레칭용 짐볼입니다. 사용에 따른 생활 스크래치가 있으나 바람 빠짐이나 기능 이상은 없습니다.
+
+• 참고 신품가: 약 $18`
 
 const XBACK_CHAIR_DESCRIPTION = `크림 화이트 프레임과 원목 좌판 투톤 디자인의 X-백 식탁의자 4개 세트입니다. 튼튼하고 전체적으로 깔끔합니다.
 
 [실측 사이즈]
 • 전체 높이: 약 108 cm (42.5")
 • 좌석 높이: 약 47 cm (18.5")
-• 좌석 깊이: 약 52 cm (20.5")`
+• 좌석 깊이: 약 52 cm (20.5")
 
-const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입니다. 비흡연·반려동물 없는 가정에서 깔끔하게 사용했습니다.
+• 참고 신품가: 약 $280 (4개 세트 기준)`
+
+const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입니다.
 
 [구성 및 상태]
 • 2026년 11월 토너 교체 완료 (바로 사용 가능)
@@ -121,7 +131,9 @@ const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입�
 • 인쇄 속도: 최대 32 ppm · 자동 양면 인쇄(Duplex) 지원
 • 연결: Wi-Fi 무선 / Apple AirPrint / 모바일 인쇄 / USB 2.0
 • 급지: 250매 대용량 용지함 · 호환 토너 TN-730 / TN-760
-• 크기/무게: 16.1" × 15.7" × 10.7" (약 41 × 40 × 27 cm) · 22.7 lb (약 10.3 kg)`
+• 크기/무게: 16.1" × 15.7" × 10.7" (약 41 × 40 × 27 cm) · 22.7 lb (약 10.3 kg)
+
+• 참고 신품가: $189.99 (추가 토너·레터지 별도)`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -131,11 +143,11 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
   itm_007: {
-    rev: 1,
+    rev: 2,
     title: 'Brother 흑백 레이저 복합기 (HL-L2390DW)',
     category: '가전',
-    price: 85,
-    originalPrice: 190,
+    price: 65,
+    originalPrice: null,
     priceNote: '11월 토너 교체 · 미개봉 새 토너 1개 · 레터지 500매 포함',
     art: 'printer',
     artCount: 0,
@@ -148,10 +160,10 @@ const ITEM_UPDATES = {
     description: PRINTER_DESCRIPTION,
   },
   itm_011: {
-    rev: 2,
+    rev: 3,
     title: '이케아 4~6인 확장형 식탁 (EKEDALEN · 의자 4개 무료 포함)',
-    price: 110,
-    originalPrice: 299,
+    price: 75,
+    originalPrice: null,
     priceNote: '원하시면 사진 속 원목 의자 4개 무료 포함 (사용감 있음)',
     artCount: 0,
     images: [
@@ -162,10 +174,10 @@ const ITEM_UPDATES = {
     description: TABLE_DESCRIPTION,
   },
   itm_015: {
-    rev: 2,
+    rev: 3,
     title: 'Donner DDP-60 88건반 전자피아노 (전용 의자 포함)',
-    price: 190,
-    originalPrice: 400,
+    price: 140,
+    originalPrice: null,
     priceNote: '전용 벤치 의자 · 3페달 유닛 포함',
     artCount: 0,
     images: [
@@ -177,32 +189,32 @@ const ITEM_UPDATES = {
     description: PIANO_DESCRIPTION,
   },
   itm_025: {
-    rev: 2,
+    rev: 3,
     title: '이케아 POÄNG 어린이 암체어 (2개)',
-    price: 50,
-    originalPrice: 140,
-    priceNote: '2개 일괄 $50 (개당 $25 · 1개만 구매 시 $30)',
+    price: 30,
+    originalPrice: null,
+    priceNote: '2개 일괄 $30 (개당 $15 · 1개만 구매 시 $20)',
     artCount: 0,
     images: [photo('items/itm_025/1.jpg'), photo('items/itm_025/2.jpg')],
     description: KIDS_CHAIR_DESCRIPTION,
   },
   itm_034: {
-    rev: 2,
+    rev: 3,
     title: '짐볼 (그레이)',
-    price: 5,
-    originalPrice: 18,
+    price: 3,
+    originalPrice: null,
     priceNote: '생활 스크래치 있음',
     artCount: 0,
     images: [photo('items/itm_034/1.jpg')],
     description: GYM_BALL_DESCRIPTION,
   },
   itm_038: {
-    rev: 1,
+    rev: 2,
     category: '가구',
     title: '원목 X-백 식탁의자 (4개 세트)',
-    price: 100,
-    originalPrice: 280,
-    priceNote: '4개 일괄 $100 (개당 $25)',
+    price: 60,
+    originalPrice: null,
+    priceNote: '4개 일괄 $60 (개당 $15)',
     artCount: 0,
     images: [
       photo('items/itm_038/1.jpg'),
@@ -232,7 +244,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
     pickupEnd: large ? '2027-01-26' : null,
     createdAt: '2026-11-30',
     description: no === 1 ? CAR_DESCRIPTION : '',
-    rev: 0,
+    rev: no === 1 ? 1 : 0,
   }
   return { ...base, ...(ITEM_UPDATES[base.id] || {}) }
 })
