@@ -108,7 +108,7 @@ export function Hero({ settings, counts }) {
               sub={largeLabel ? `대형 가구 ${largeLabel}` : undefined}
             />
             <InfoTile icon="pin" label="픽업 지역" value={settings.pickupArea} />
-            <InfoTile icon="cash" label="결제" value={settings.paymentMethods || '현금'} />
+            <InfoTile icon="cash" label="결제" value={settings.paymentMethods || '현금'} sub="픽업 현장 결제" />
             <InfoTile
               icon="chat"
               label="문의"
@@ -131,7 +131,10 @@ export function Hero({ settings, counts }) {
             </div>
             <div className="flex items-center justify-between gap-3 py-1.5">
               <dt className="text-[11px] font-semibold text-ink-soft">결제</dt>
-              <dd className="text-right text-[12px] font-bold text-ink">{settings.paymentMethods}</dd>
+              <dd className="text-right text-[12px] font-bold text-ink">
+                {settings.paymentMethods}
+                <span className="ml-1 font-medium text-ink-soft">현장 결제</span>
+              </dd>
             </div>
             <div className="flex items-center justify-between gap-3 py-1.5">
               <dt className="text-[11px] font-semibold text-ink-soft">문의</dt>

@@ -112,7 +112,7 @@ export default function ContactSheet({ item, settings, onClose, notify }) {
           <ul className="mt-1.5 space-y-1.5 text-[11.5px] leading-relaxed text-ink-soft">
             <li className="flex items-start gap-1.5">
               <Icon name="cash" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-              결제는 {settings.paymentMethods}만 가능합니다.
+              결제는 픽업 당일 현장에서 {settings.paymentMethods}로 진행합니다.
             </li>
             <li className="flex items-start gap-1.5">
               <Icon name="ban" className="mt-0.5 h-3.5 w-3.5 shrink-0" />

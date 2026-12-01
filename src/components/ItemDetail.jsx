@@ -323,7 +323,7 @@ export default function ItemDetail({
                 <InfoRow icon="package" label="픽업 기간" value={range || '문의'} />
                 <InfoRow icon="pin" label="픽업 지역" value={settings.pickupArea} />
                 <InfoRow icon="ban" label="픽업 방식" value="직접 픽업만 (No delivery)" />
-                <InfoRow icon="cash" label="결제" value={settings.paymentMethods || '현금'} />
+                <InfoRow icon="cash" label="결제" value={settings.paymentMethods || '현금'} sub="픽업 현장 결제" />
                 <InfoRow
                   icon="eye"
                   label="조회"
