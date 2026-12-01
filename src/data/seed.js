@@ -90,6 +90,18 @@ const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. �
 
 • 참고 신품가: 약 $299 (식탁 단품)`
 
+const HAY_TABLE_DESCRIPTION = `덴마크 디자인 브랜드 HAY의 대표 스테디셀러, 토마스 벤첸(Thomas Bentzen) 디자인의 DLM (Don't Leave Me) 포터블 사이드/테이블입니다. 상판 중앙의 손잡이를 잡고 침대 옆·소파 옆 등 원하는 공간으로 가볍게 들고 옮길 수 있고, 세 개의 기울어진 다리가 의외로 단단하게 받쳐 줍니다.
+
+[주요 스펙]
+• 소재: 파우더 코팅 스틸 (크림 화이트)
+• 구조: 상판 일체형 손잡이 · 3각 다리 · 완제품 (조립 불필요)
+• 용도: 침대·소파 옆 사이드 테이블, 커피 테이블 대용
+
+[상태]
+• 상판 등에 생활 사용감과 스크래치가 있습니다 (사진 3 참고)
+• 구조적으로 튼튼하고 사용에 전혀 문제없습니다
+• 참고 신품가: 미국 리테일 약 $195~$243 (한국 정품 약 30만 원대)`
+
 const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 오크 우드)입니다. 전용 벤치 의자까지 함께 드립니다.
 
 • 구성품: 피아노 본체 · 전용 벤치 의자 · 3페달 유닛(소프트/소스테누토/서스테인) · 정품 110V 전원 어댑터
@@ -170,6 +182,21 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // Owner-written listing updates. `rev` bumps when the content below changes so a
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
+  itm_002: {
+    rev: 1,
+    title: 'HAY DLM (Don\'t Leave Me) 사이드 테이블',
+    category: '가구',
+    price: 80,
+    originalPrice: null,
+    priceNote: '덴마크 디자인 브랜드 HAY · 사용감 있음',
+    artCount: 0,
+    images: [
+      photo('items/itm_002/1.jpg'),
+      photo('items/itm_002/2.jpg'),
+      photo('items/itm_002/3.jpg'),
+    ],
+    description: HAY_TABLE_DESCRIPTION,
+  },
   itm_006: {
     rev: 4,
     title: '삼성 55인치 커브드 4K UHD 스마트 TV (UN55KU650DF)',
