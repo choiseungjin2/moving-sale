@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (41 items) from the user's
+// Seed content: the real moving-sale list (43 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -62,6 +62,8 @@ const RAW = [
   [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
   [40, '마이크로 맥시 디럭스 킥보드 2대', '유아/완구', 'kids', 0, false],
   [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
+  [42, 'Schwinn Cyclone Max 자전거 플로어 펌프', '스포츠', 'box', 4, false],
+  [43, 'Snow Buddies 36인치 눈썰매 (2개)', '스포츠', 'box', 3, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -248,6 +250,30 @@ const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 
 [상태]
 • 외관 깔끔하며 정상 작동합니다. (2020년식 연식 감안해 가격 책정)`
 
+const FLOOR_LAMP_DESCRIPTION = `상단 업라이트 조명 + 하단 독서등 2구 구성의 이케아 스타일 플로어 스탠드 조명 2개(실버 1개, 블랙 1개)입니다. 두 개 모두 상·하단 조명 정상 점등 확인했습니다.`
+
+const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + Black Clover 캐디백)입니다.
+
+[구성]
+• 드라이버: TaylorMade RBZ HL (+ 강아지 인형 헤드커버)
+• 우드·유틸리티: Delta Lady Pro 3번(19°)·4번(20°)·5번(25°)·6번(30°)
+• 아이언: Delta Lady Pro 7·9·P·S (그라파이트 샤프트)
+• 퍼터: DSD JP-300 (+ 커버)
+• 가방: Black Clover 캐디백 (+ 골프우산)
+
+[상태]
+• 그립·헤드·가방 전반적으로 깔끔하며 바로 라운딩·연습 가능합니다.`
+
+const HELMET_DESCRIPTION = `Schwinn 바이올렛/퍼플 자전거 헬멧 2개입니다. 뒤쪽 다이얼로 머리 둘레 핏 조절 가능하며, 겉면·내부 폼과 스트랩 모두 매우 깨끗합니다.`
+
+const HOWIZ_DRAWER_DESCRIPTION = `한샘 하우즈(HANSSEM HOWIZ) 패브릭 텍스처 크림 아이보리 4단 서랍장입니다. 틈새·아이방 수납에 활용하기 좋고 서랍 레일·안팎 상태 모두 매우 깨끗합니다.`
+
+const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다.`
+
+const BIKE_PUMP_DESCRIPTION = `Schwinn Cyclone Max 고압 자전거 스탠드 펌프(SW79761TG)입니다. 제품 택도 떼지 않은 새 상품급 컨디션이며 최대 160 PSI, 슈레더·프레스타 듀얼 헤드, 압력 게이지, 공·튜브용 어댑터 내장되어 있습니다.`
+
+const SLED_DESCRIPTION = `코스트코 Snow Buddies 36인치(약 91cm) 폼 눈썰매 2개(펭귄·레서판다)입니다. 바닥 비닐/라벨 그대로 붙어 있는 거의 새 제품이며 손잡이·끌줄 모두 튼튼합니다(3세 이상, 최대 68kg).`
+
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
 const photo = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -285,6 +311,23 @@ const ITEM_UPDATES = {
       photo('items/itm_004/4.jpg'),
     ],
     description: IRON_DESCRIPTION,
+  },
+  itm_005: {
+    rev: 1,
+    title: '여성용 골프채 풀세트 (TaylorMade RBZ + 캐디백)',
+    price: 140,
+    originalPrice: null,
+    priceNote: '드라이버+우드/유틸4+아이언4+퍼터+캐디백 일괄',
+    artCount: 0,
+    images: [
+      photo('items/itm_005/1.jpg'),
+      photo('items/itm_005/2.jpg'),
+      photo('items/itm_005/3.jpg'),
+      photo('items/itm_005/4.jpg'),
+      photo('items/itm_005/5.jpg'),
+      photo('items/itm_005/6.jpg'),
+    ],
+    description: GOLF_SET_DESCRIPTION,
   },
   itm_006: {
     rev: 4,
@@ -348,6 +391,16 @@ const ITEM_UPDATES = {
       photo('items/itm_011/3.jpg'),
     ],
     description: TABLE_DESCRIPTION,
+  },
+  itm_012: {
+    rev: 1,
+    title: '이케아 2구 플로어 스탠드 조명 (2개)',
+    price: 15,
+    originalPrice: null,
+    priceNote: '개당 $10 · 2개 일괄 $15',
+    artCount: 0,
+    images: [photo('items/itm_012/1.jpg'), photo('items/itm_012/2.jpg')],
+    description: FLOOR_LAMP_DESCRIPTION,
   },
   itm_015: {
     rev: 5,
@@ -420,6 +473,30 @@ const ITEM_UPDATES = {
     ],
     description: DYSON_DESCRIPTION,
   },
+  itm_030: {
+    rev: 1,
+    title: '한샘 하우즈(HANSSEM HOWIZ) 4단 서랍장',
+    price: 25,
+    originalPrice: null,
+    priceNote: '한샘 정품 · 크림 아이보리',
+    artCount: 0,
+    images: [photo('items/itm_030/1.jpg'), photo('items/itm_030/2.jpg')],
+    description: HOWIZ_DRAWER_DESCRIPTION,
+  },
+  itm_031: {
+    rev: 1,
+    title: '이케아 ALEX 도어 수납장 / 협탁 (2개)',
+    price: 35,
+    originalPrice: null,
+    priceNote: '개당 $20 · 2개 일괄 $35',
+    artCount: 0,
+    images: [
+      photo('items/itm_031/1.jpg'),
+      photo('items/itm_031/2.jpg'),
+      photo('items/itm_031/3.jpg'),
+    ],
+    description: ALEX_CABINET_DESCRIPTION,
+  },
   itm_033: {
     rev: 1,
     title: 'Livatro 가열식 스팀 가습기 (LVHD3001W)',
@@ -440,6 +517,21 @@ const ITEM_UPDATES = {
     artCount: 0,
     images: [photo('items/itm_034/1.jpg')],
     description: GYM_BALL_DESCRIPTION,
+  },
+  itm_037: {
+    rev: 1,
+    title: 'Schwinn 자전거 헬멧 (2개)',
+    price: 15,
+    originalPrice: null,
+    priceNote: '개당 $8 · 2개 일괄 $15',
+    artCount: 0,
+    images: [
+      photo('items/itm_037/1.jpg'),
+      photo('items/itm_037/2.jpg'),
+      photo('items/itm_037/3.jpg'),
+      photo('items/itm_037/4.jpg'),
+    ],
+    description: HELMET_DESCRIPTION,
   },
   itm_038: {
     rev: 3,
@@ -494,6 +586,37 @@ const ITEM_UPDATES = {
     images: [photo('items/itm_041/1.jpg'), photo('items/itm_041/2.jpg')],
     description: RUG_DESCRIPTION,
   },
+  itm_042: {
+    rev: 1,
+    title: 'Schwinn Cyclone Max 자전거 플로어 펌프',
+    category: '스포츠',
+    price: 15,
+    originalPrice: null,
+    priceNote: '택 포함 새 상품급 · 160 PSI',
+    artCount: 0,
+    images: [
+      photo('items/itm_042/1.jpg'),
+      photo('items/itm_042/2.jpg'),
+      photo('items/itm_042/3.jpg'),
+      photo('items/itm_042/4.jpg'),
+    ],
+    description: BIKE_PUMP_DESCRIPTION,
+  },
+  itm_043: {
+    rev: 1,
+    title: 'Snow Buddies 36인치 눈썰매 (2개)',
+    category: '스포츠',
+    price: 15,
+    originalPrice: null,
+    priceNote: '개당 $8 · 2개 일괄 $15',
+    artCount: 0,
+    images: [
+      photo('items/itm_043/1.jpg'),
+      photo('items/itm_043/2.jpg'),
+      photo('items/itm_043/3.jpg'),
+    ],
+    description: SLED_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -522,7 +645,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 4
+export const SEED_VERSION = 5
 
 export function seedData() {
   return {
