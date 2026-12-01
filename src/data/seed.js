@@ -215,6 +215,16 @@ const DYSON_DESCRIPTION = `다이슨 슈퍼소닉(Dyson Supersonic) 헤어드라
 
 • 참고 신품가: 스탠드 포함 약 $429~$499`
 
+const IRON_DESCRIPTION = `Sunbeam Turbo Steam Master Professional 스팀 다리미(모델명 GCSBCS-212, 미국 120V / 1500W)와 다리미판 일괄 세트입니다.
+
+[특징 및 구성]
+• 스테인리스 스틸 열판 · 스팀 강도 조절 · Fabric Select 기능
+• 기하학 패턴 커버 다리미판 포함
+• 미국 120V 표준 2핀 플러그
+
+[상태]
+• 열판 및 커버 모두 전반적으로 깔끔하고 작동 잘 됩니다.`
+
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
 const photo = (path) => `${import.meta.env.BASE_URL}${path}`
@@ -236,6 +246,21 @@ const ITEM_UPDATES = {
       photo('items/itm_002/3.jpg'),
     ],
     description: HAY_TABLE_DESCRIPTION,
+  },
+  itm_004: {
+    rev: 1,
+    title: 'Sunbeam 스팀 다리미 (GCSBCS-212) · 다리미판 세트',
+    category: '생활가전',
+    price: 12,
+    originalPrice: null,
+    priceNote: '미국 120V · 스팀 다리미 + 다리미판 일괄',
+    artCount: 0,
+    images: [
+      photo('items/itm_004/1.jpg'),
+      photo('items/itm_004/2.jpg'),
+      photo('items/itm_004/3.jpg'),
+    ],
+    description: IRON_DESCRIPTION,
   },
   itm_006: {
     rev: 4,
