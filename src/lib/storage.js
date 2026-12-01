@@ -76,7 +76,13 @@ export function applySeedRevisions(data) {
   const seed = seedData()
   const fresh = new Map(seed.items.map((item) => [item.id, item]))
   let changed = false
-  const items = data.items.map((stored) => {
+
+  // Listings the owner withdrew from seed.js disappear from saved copies too.
+  const removedBySeed = new Set(seed.removedSeedIds || [])
+  const keptItems = data.items.filter((stored) => !removedBySeed.has(stored.id))
+  if (keptItems.length !== data.items.length) changed = true
+
+  const items = keptItems.map((stored) => {
     const next = fresh.get(stored.id)
     if (!next || (Number(next.rev) || 0) <= (Number(stored.rev) || 0)) return stored
     changed = true
@@ -112,7 +118,10 @@ export function applySeedRevisions(data) {
   }
 
   const seedVersion = Math.max(storedVersion, Number(seed.seedVersion) || 0)
-  return changed ? { ...data, seedVersion, updatedAt: new Date().toISOString(), items } : data
+  const removedSeedIds = Array.from(new Set([...(data.removedSeedIds || []), ...removedBySeed]))
+  return changed
+    ? { ...data, seedVersion, removedSeedIds, updatedAt: new Date().toISOString(), items }
+    : { ...data, removedSeedIds }
 }
 
 export function loadData() {

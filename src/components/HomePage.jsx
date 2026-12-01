@@ -206,13 +206,9 @@ export function ItemCard({ item, settings }) {
       href={`#/item/${item.id}`}
       className="group flex flex-col overflow-hidden rounded-2xl border border-line bg-white transition duration-200 hover:-translate-y-0.5 hover:border-accent/30 hover:shadow-[0_10px_30px_-12px_rgba(33,29,25,0.25)]"
     >
-      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-paper-2">
-        <ItemArt
-          art={item.art}
-          variant={artVariant(item, 0)}
-          frame={false}
-          className={`h-full w-full transition duration-500 group-hover:scale-[1.04] ${sold ? 'grayscale-[85%] opacity-80' : ''}`}
-        />
+      <div className="relative aspect-[4/3] w-full shrink-0 overflow-hidden bg-neutral-100">
+        {/* The whole item must be recognizable without opening the card, so the
+            cover photo is contained (never cropped) on a light neutral ground. */}
         {cover ? (
           <img
             src={cover}
@@ -220,11 +216,18 @@ export function ItemCard({ item, settings }) {
             loading="lazy"
             referrerPolicy="no-referrer"
             onError={() => setCoverFailed(true)}
-            className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] ${
+            className={`absolute inset-0 h-full w-full object-contain transition duration-500 group-hover:scale-[1.03] ${
               sold ? 'grayscale-[85%] opacity-80' : ''
             }`}
           />
-        ) : null}
+        ) : (
+          <ItemArt
+            art={item.art}
+            variant={artVariant(item, 0)}
+            frame={false}
+            className={`h-full w-full transition duration-500 group-hover:scale-[1.04] ${sold ? 'grayscale-[85%] opacity-80' : ''}`}
+          />
+        )}
         <StatusBadge status={item.status} className="absolute left-2 top-2" />
         {photos > 1 ? (
           <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/55 px-1.5 py-[3px] text-[10px] font-bold text-white backdrop-blur-sm">

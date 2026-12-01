@@ -23,12 +23,10 @@ export const DEFAULT_SETTINGS = {
 const RAW = [
   [1, '2018 Honda HR-V LX (80,500 mi)', '차량', 'car', 4, false],
   [2, '티테이블', '가구', 'dining', 2, false],
-  [3, '이케아 신발랙 (4개)', '수납', 'shelf', 2, false],
   [4, '다리미판 · 다리미 · 스팀다리미', '생활가전', 'iron', 2, false],
   [5, '골프채 (여성용 1세트)', '스포츠', 'golf', 2, false],
   [6, 'TV', '가전', 'tv', 3, true],
   [7, '프린터', '가전', 'printer', 2, false],
-  [8, '책', '도서', 'books', 3, false],
   [9, '이케아 빨래랙 (2개)', '수납', 'shelf', 2, false],
   [10, '이케아 1인 테이블 · 의자', '대형가구', 'dining', 3, true],
   [11, '이케아 식탁', '대형가구', 'dining', 3, true],
@@ -36,8 +34,6 @@ const RAW = [
   [13, '작은 스탠드 (1개)', '조명', 'lamp', 2, false],
   [14, '책꽂이', '대형가구', 'books', 2, true],
   [15, '피아노', '대형/악기', 'piano', 3, true],
-  [16, '인스턴트팟', '주방가전', 'pot', 2, false],
-  [17, '전자레인지', '주방가전', 'appliance', 2, false],
   [18, '밥통 (2개)', '주방가전', 'pot', 2, false],
   [19, '커피머신', '주방가전', 'coffee', 2, false],
   [20, '꽃병', '인테리어', 'vase', 2, false],
@@ -46,7 +42,6 @@ const RAW = [
   [23, '카펫청소기', '생활가전', 'vacuum', 2, false],
   [24, 'LG 무선청소기', '생활가전', 'vacuum', 2, false],
   [25, '이케아 어린이의자 (2개)', '유아/가구', 'kids', 2, false],
-  [26, '장난감', '유아/완구', 'kids', 3, false],
   [27, '다이슨 에어랩', '뷰티가전', 'box', 2, false],
   [28, '이케아 2층침대', '대형가구', 'bed', 3, true],
   [29, '속옷 수납 플라스틱 3단', '수납', 'shelf', 2, false],
@@ -342,19 +337,19 @@ const ITEM_UPDATES = {
     description: IRON_DESCRIPTION,
   },
   itm_005: {
-    rev: 1,
+    rev: 2,
     title: '여성용 골프채 풀세트 (TaylorMade RBZ + 캐디백)',
     price: 140,
     originalPrice: null,
     priceNote: '드라이버+우드/유틸4+아이언4+퍼터+캐디백 일괄',
     artCount: 0,
     images: [
+      photo('items/itm_005/5.jpg'),
+      photo('items/itm_005/6.jpg'),
       photo('items/itm_005/1.jpg'),
       photo('items/itm_005/2.jpg'),
       photo('items/itm_005/3.jpg'),
       photo('items/itm_005/4.jpg'),
-      photo('items/itm_005/5.jpg'),
-      photo('items/itm_005/6.jpg'),
     ],
     description: GOLF_SET_DESCRIPTION,
   },
@@ -391,7 +386,7 @@ const ITEM_UPDATES = {
     description: PRINTER_DESCRIPTION,
   },
   itm_010: {
-    rev: 1,
+    rev: 2,
     title: '이케아 LINNMON 1인 책상 · 의자 세트',
     category: '대형가구',
     price: 25,
@@ -399,10 +394,10 @@ const ITEM_UPDATES = {
     priceNote: '책상(LINNMON) + 의자 세트 일괄',
     artCount: 0,
     images: [
-      photo('items/itm_010/1.jpg'),
       photo('items/itm_010/2.jpg'),
-      photo('items/itm_010/3.jpg'),
+      photo('items/itm_010/1.jpg'),
       photo('items/itm_010/4.jpg'),
+      photo('items/itm_010/3.jpg'),
       photo('items/itm_010/5.jpg'),
     ],
     description: DESK_SET_DESCRIPTION,
@@ -422,7 +417,7 @@ const ITEM_UPDATES = {
     description: TABLE_DESCRIPTION,
   },
   itm_009: {
-    rev: 1,
+    rev: 2,
     title: '이케아 JÄLL 접이식 빨래건조대 (2개)',
     price: 10,
     originalPrice: null,
@@ -458,17 +453,17 @@ const ITEM_UPDATES = {
     description: DESK_LAMP_DESCRIPTION,
   },
   itm_015: {
-    rev: 5,
+    rev: 6,
     title: 'Donner DDP-60 88건반 전자피아노 (전용 의자 포함)',
     price: 100,
     originalPrice: null,
     priceNote: '전용 벤치 의자 · 3페달 유닛 포함',
     artCount: 0,
     images: [
+      photo('items/itm_015/4.jpg'),
       photo('items/itm_015/1.jpg'),
       photo('items/itm_015/2.jpg'),
       photo('items/itm_015/3.jpg'),
-      photo('items/itm_015/4.jpg'),
       photo('items/itm_015/5.jpg'),
     ],
     description: PIANO_DESCRIPTION,
@@ -534,7 +529,7 @@ const ITEM_UPDATES = {
     description: KIDS_CHAIR_DESCRIPTION,
   },
   itm_027: {
-    rev: 1,
+    rev: 2,
     title: '다이슨 슈퍼소닉 헤어드라이어 (스탠드 · 노즐 2개 포함)',
     category: '뷰티가전',
     price: 125,
@@ -542,8 +537,8 @@ const ITEM_UPDATES = {
     priceNote: '미국 110V · 정품 마그네틱 스탠드 · 노즐 2개 포함',
     artCount: 0,
     images: [
-      photo('items/itm_027/1.jpg'),
       photo('items/itm_027/2.jpg'),
+      photo('items/itm_027/1.jpg'),
       photo('items/itm_027/3.jpg'),
     ],
     description: DYSON_DESCRIPTION,
@@ -747,10 +742,15 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
   return { ...base, ...(ITEM_UPDATES[base.id] || {}) }
 })
 
+// Listings the owner pulled from the sale after they had already been seeded.
+// A returning visitor's saved copy drops these on the next visit, and the
+// append step below never re-adds them.
+export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'itm_026']
+
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 7
+export const SEED_VERSION = 8
 
 export function seedData() {
   return {
@@ -758,6 +758,7 @@ export function seedData() {
     seedVersion: SEED_VERSION,
     updatedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS },
+    removedSeedIds: [...REMOVED_SEED_IDS],
     items: seedItems.map((item) => ({ ...item, images: [...(item.images || [])] })),
   }
 }
