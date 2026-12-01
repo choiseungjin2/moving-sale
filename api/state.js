@@ -20,7 +20,10 @@ const MAX_BULK = 300
 const BULK_TYPES = ['household', 'with_car']
 const ITEM_ID = /^[A-Za-z0-9_]{3,32}$/
 
-const DEFAULT_ADMIN_PIN = '1234'
+// Server-side admin PIN. The browser never receives this value: the client
+// only sends what the owner types and lets /api/state decide. Set ADMIN_PIN in
+// Vercel to override without a code change.
+const DEFAULT_ADMIN_PIN = '1680'
 
 /* ------------------------------------------------------------------ redis */
 

@@ -194,14 +194,16 @@ export default function App() {
   )
 
   // PIN check goes to the server when the shared store is live, so the PIN that
-  // protects the contacts is the one the API enforces.
+  // protects the contacts is the one the API enforces — the bundle never holds
+  // it. Only a local copy (no API) falls back to the PIN saved in settings.
   const verifyPin = useCallback(
     async (pin) => {
       if (sharedOn) {
         const res = await fetchSharedState({ adminPin: pin })
         if (res) return res.admin === true
       }
-      return String(pin) === String(data.settings.pin || '1234')
+      const local = String(data.settings.pin || '')
+      return local.length === 4 && String(pin) === local
     },
     [sharedOn, data.settings.pin],
   )

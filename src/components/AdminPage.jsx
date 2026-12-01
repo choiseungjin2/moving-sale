@@ -62,7 +62,7 @@ function PinGate({ onVerify, onExit }) {
         </form>
 
         <p className={`mt-2 h-4 text-[11.5px] font-semibold ${wrong ? 'text-red-600' : 'text-ink-soft/80'}`}>
-          {wrong ? 'PIN이 달라요. 다시 입력해 주세요.' : '기본 PIN은 1234입니다.'}
+          {wrong ? 'PIN이 달라요. 다시 입력해 주세요.' : '판매자에게 받은 4자리 PIN을 입력해 주세요.'}
         </p>
 
         <button type="button" onClick={onExit} className="btn-ghost mt-4">
@@ -546,8 +546,12 @@ function SettingsForm({ settings, onSave }) {
             value={form.pin}
             onChange={(event) => set({ pin: event.target.value.replace(/[^0-9]/g, '').slice(0, 4) })}
             inputMode="numeric"
+            placeholder="••••"
             className="input text-center tracking-[0.3em]"
           />
+          <p className="mt-1.5 text-[11px] font-semibold text-ink-soft/80">
+            로그인은 서버의 관리자 PIN으로 검증됩니다. 이 칸은 서버 없이 로컬로만 열 때 쓰는 예비 PIN입니다.
+          </p>
         </Field>
       </section>
 

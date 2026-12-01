@@ -22,8 +22,8 @@ Node 20+ 를 권장합니다.
 ## 관리자
 
 - 주소: `/#/admin`
-- 기본 PIN: `1234` (관리자 → 기본 설정 → 보안에서 변경)
-- 처음 방문하면 샘플 목록 37건(실제 무빙세일 목록)이 자동으로 들어갑니다. `데이터` 탭에서 초기화하거나 JSON으로 복원할 수 있습니다.
+- PIN: 서버에서만 검증합니다(`ADMIN_PIN` 환경 변수, 없으면 `api/state.js`의 `DEFAULT_ADMIN_PIN`). 프론트 번들에는 PIN이 들어가지 않습니다.
+- 처음 방문하면 샘플 목록 41건(실제 무빙세일 목록)이 자동으로 들어갑니다. `데이터` 탭에서 초기화하거나 JSON으로 복원할 수 있습니다.
 
 ### 자주 쓰는 작업
 
@@ -86,7 +86,7 @@ api/
 Vercel Marketplace에서 Upstash for Redis(무료)를 프로젝트에 Connect하면 자동 주입됩니다.
 
 - `KV_REST_API_URL` / `KV_REST_API_TOKEN` (또는 `UPSTASH_REDIS_REST_URL` / `UPSTASH_REDIS_REST_TOKEN`)
-- `ADMIN_PIN` (선택, 기본값 `1234`) — 관리자 PIN 검증에 사용하는 서버 값
+- `ADMIN_PIN` (선택) — 관리자 PIN 검증에 사용하는 서버 값(미설정 시 `api/state.js`의 `DEFAULT_ADMIN_PIN`)
 
 ### 사진에 대해
 샘플은 외부 이미지 대신 SVG 일러스트(`ItemArt`)를 씁니다. 실제 사진이 생기면 관리자에서 **사진 URL** 을 한 줄에 하나씩 넣으면 일러스트 뒤에 함께 표시되고, 장수 배지와 슬라이드에 자동 반영됩니다.

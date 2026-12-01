@@ -16,7 +16,10 @@ export const DEFAULT_SETTINGS = {
   paymentMethods: 'Zelle / Venmo',
   kakaoUrl: '',
   contactEmail: '',
-  pin: '1234',
+  // Admin login is checked by the server (ADMIN_PIN / api/state.js); no PIN is
+  // kept in the bundle. This field is only a fallback for a local copy run
+  // without the API.
+  pin: '',
 }
 
 // [no, title, category, art scene, photo count, heavy pickup window]
