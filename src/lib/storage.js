@@ -4,6 +4,11 @@ const KEY = 'moving-sale.data.v2'
 
 const clone = (value) => JSON.parse(JSON.stringify(value))
 
+// The intro text visitors saved before it was rewritten (see DEFAULT_SETTINGS).
+// A saved copy that still carries it — or an empty one — picks up the new text.
+const PREVIOUS_INTRO =
+  '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연·반려동물 없는 집에서 사용했습니다.'
+
 /** Fill in anything a hand-made / older JSON file might be missing. */
 export function normalizeData(input) {
   const base = seedData()
@@ -13,6 +18,8 @@ export function normalizeData(input) {
   // A saved copy from before the open-chat link existed has an empty value;
   // fill it from the default so the inquiry button works for everyone.
   if (!String(settings.kakaoUrl || '').trim()) settings.kakaoUrl = DEFAULT_SETTINGS.kakaoUrl
+  const intro = String(settings.intro || '').trim()
+  if (!intro || intro === PREVIOUS_INTRO) settings.intro = DEFAULT_SETTINGS.intro
   const items = Array.isArray(input.items) ? input.items : base.items
 
   const cleaned = items

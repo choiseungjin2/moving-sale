@@ -125,7 +125,7 @@ export default function ContactSheet({ item, settings, onClose, notify }) {
             {settings.smokeFree ? (
               <li className="flex items-start gap-1.5">
                 <Icon name="leaf" className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                비흡연 · 반려동물 없는 집입니다.
+                비흡연 · 반려동물 없는 4인 가족이 사용했습니다.
               </li>
             ) : null}
           </ul>
