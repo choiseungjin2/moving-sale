@@ -1,4 +1,4 @@
-import { useMemo } from 'react'
+import { useMemo, useState } from 'react'
 import { Icon, StatusBadge, StatusChip } from './ui.jsx'
 import ItemArt from './ItemArt.jsx'
 import { itemBadge, itemNo, money, discountRate, photoCount, shortDate, artVariant, SORT_RANK, compact } from '../lib/sale.js'
@@ -197,6 +197,9 @@ export function ItemCard({ item, settings }) {
   const rate = discountRate(item.price, item.originalPrice)
   const photos = photoCount(item)
   const badge = itemBadge(item, settings)
+  const [coverFailed, setCoverFailed] = useState(false)
+  // First real photo becomes the card cover; the illustration stays as fallback.
+  const cover = !coverFailed ? (item.images || [])[0] : null
 
   return (
     <a
@@ -210,6 +213,18 @@ export function ItemCard({ item, settings }) {
           frame={false}
           className={`h-full w-full transition duration-500 group-hover:scale-[1.04] ${sold ? 'grayscale-[85%] opacity-80' : ''}`}
         />
+        {cover ? (
+          <img
+            src={cover}
+            alt={item.title}
+            loading="lazy"
+            referrerPolicy="no-referrer"
+            onError={() => setCoverFailed(true)}
+            className={`absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-[1.04] ${
+              sold ? 'grayscale-[85%] opacity-80' : ''
+            }`}
+          />
+        ) : null}
         <StatusBadge status={item.status} className="absolute left-2 top-2" />
         {photos > 1 ? (
           <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-full bg-ink/55 px-1.5 py-[3px] text-[10px] font-bold text-white backdrop-blur-sm">

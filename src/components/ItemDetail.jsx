@@ -81,7 +81,7 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
                     alt={item.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain"
                   />
                 ) : (
                   <ItemArt art={current.art} variant={current.variant} frame={false} className="h-full w-full" />

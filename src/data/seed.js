@@ -75,30 +75,73 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 8
 
 참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
-export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => ({
-  id: `itm_${String(no).padStart(3, '0')}`,
-  no,
-  title,
-  category,
-  price: null,
-  originalPrice: null,
-  priceNote: no === 1 ? '참고 시세 $13,500' : '',
-  status: 'selling',
-  art,
-  artCount,
-  images: [],
-  views: 0,
-  pickupStart: large ? '2027-01-23' : null,
-  pickupEnd: large ? '2027-01-26' : null,
-  createdAt: '2026-11-30',
-  description: no === 1 ? CAR_DESCRIPTION : '',
-}))
+const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입니다. 비흡연·반려동물 없는 가정에서 깔끔하게 사용했습니다.
+
+[구성 및 상태]
+• 2026년 11월 토너 교체 완료 (바로 사용 가능)
+• 미개봉 새 토너 1개 + pen+GEAR 레터지 500매(20lb, 92 Bright) 1통 함께 드립니다
+
+[주요 스펙]
+• 기능: 흑백 레이저 인쇄 · 복사 · 컬러 평판 스캔 (3-in-1)
+• 인쇄 속도: 최대 32 ppm · 자동 양면 인쇄(Duplex) 지원
+• 연결: Wi-Fi 무선 / Apple AirPrint / 모바일 인쇄 / USB 2.0
+• 급지: 250매 대용량 용지함 · 호환 토너 TN-730 / TN-760
+• 크기/무게: 16.1" × 15.7" × 10.7" (약 41 × 40 × 27 cm) · 22.7 lb (약 10.3 kg)`
+
+// Photos live in public/ (copied to the site root at build time). BASE_URL keeps
+// the paths working both on Vercel (root) and GitHub Pages (sub-path).
+const photo = (path) => `${import.meta.env.BASE_URL}${path}`
+
+// Owner-written listing updates. `rev` bumps when the content below changes so a
+// returning visitor's saved copy picks it up once (see lib/storage.js).
+const ITEM_UPDATES = {
+  itm_007: {
+    rev: 1,
+    title: 'Brother 흑백 레이저 복합기 (HL-L2390DW)',
+    category: '가전',
+    price: 85,
+    originalPrice: 190,
+    priceNote: '11월 토너 교체 · 미개봉 새 토너 1개 · 레터지 500매 포함',
+    art: 'printer',
+    artCount: 0,
+    images: [
+      photo('items/itm_007/1.jpg'),
+      photo('items/itm_007/2.jpg'),
+      photo('items/itm_007/3.jpg'),
+      photo('items/itm_007/4.jpg'),
+    ],
+    description: PRINTER_DESCRIPTION,
+  },
+}
+
+export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
+  const base = {
+    id: `itm_${String(no).padStart(3, '0')}`,
+    no,
+    title,
+    category,
+    price: null,
+    originalPrice: null,
+    priceNote: no === 1 ? '참고 시세 $13,500' : '',
+    status: 'selling',
+    art,
+    artCount,
+    images: [],
+    views: 0,
+    pickupStart: large ? '2027-01-23' : null,
+    pickupEnd: large ? '2027-01-26' : null,
+    createdAt: '2026-11-30',
+    description: no === 1 ? CAR_DESCRIPTION : '',
+    rev: 0,
+  }
+  return { ...base, ...(ITEM_UPDATES[base.id] || {}) }
+})
 
 export function seedData() {
   return {
     version: 2,
     updatedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS },
-    items: seedItems.map((item) => ({ ...item, images: [...item.images] })),
+    items: seedItems.map((item) => ({ ...item, images: [...(item.images || [])] })),
   }
 }

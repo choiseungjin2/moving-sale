@@ -33,6 +33,7 @@ export function normalizeData(input) {
       artCount: Math.max(0, Math.min(6, Number(item.artCount ?? 1) || 0)),
       images: Array.isArray(item.images) ? item.images.filter((u) => typeof u === 'string' && u.trim()) : [],
       views: Math.max(0, Number(item.views) || 0),
+      rev: Math.max(0, Number(item.rev) || 0),
       pickupStart: item.pickupStart || null,
       pickupEnd: item.pickupEnd || null,
       createdAt: item.createdAt || new Date().toISOString().slice(0, 10),
@@ -47,10 +48,54 @@ export function normalizeData(input) {
   }
 }
 
+// Content fields the owner rewrites from seed.js when a listing is updated.
+const SEED_CONTENT_FIELDS = [
+  'title',
+  'category',
+  'price',
+  'originalPrice',
+  'priceNote',
+  'art',
+  'artCount',
+  'images',
+  'description',
+]
+
+/**
+ * A returning visitor keeps their copy in localStorage, so seed.js edits never
+ * reach them on their own. When a seeded item's `rev` is newer than the stored
+ * one, copy the owner's submitted content over it and leave everything the
+ * visitor/owner already set (status, views, created date) alone. Settings are
+ * never touched, and items the owner added by hand are left as they are.
+ */
+export function applySeedRevisions(data) {
+  const fresh = new Map(seedData().items.map((item) => [item.id, item]))
+  let changed = false
+  const items = data.items.map((stored) => {
+    const seed = fresh.get(stored.id)
+    if (!seed || (Number(seed.rev) || 0) <= (Number(stored.rev) || 0)) return stored
+    changed = true
+    const patch = {}
+    SEED_CONTENT_FIELDS.forEach((field) => {
+      if (seed[field] !== undefined) patch[field] = seed[field]
+    })
+    return {
+      ...stored,
+      ...patch,
+      images: Array.isArray(seed.images) ? [...seed.images] : stored.images,
+      rev: seed.rev,
+      status: stored.status,
+      views: stored.views,
+      createdAt: stored.createdAt,
+    }
+  })
+  return changed ? { ...data, updatedAt: new Date().toISOString(), items } : data
+}
+
 export function loadData() {
   try {
     const raw = localStorage.getItem(KEY)
-    if (raw) return normalizeData(JSON.parse(raw))
+    if (raw) return applySeedRevisions(normalizeData(JSON.parse(raw)))
   } catch (error) {
     console.warn('[moving-sale] 저장된 데이터를 읽지 못했습니다. 기본 데이터로 시작합니다.', error)
   }
