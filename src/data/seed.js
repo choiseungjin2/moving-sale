@@ -266,6 +266,12 @@ const RICE_COOKER_DESCRIPTION = `쿠쿠(CUCKOO) 6인용 IH 전기압력밥솥(�
 
 const KETTLE_DESCRIPTION = `COSORI 1.7L 투명 유리 전기 주전자(미국 120V)입니다. 작동 정상이며 생활 사용감 감안해 저렴히 올립니다.`
 
+const SHARK_VACUUM_DESCRIPTION = `미국 인기 카펫·마루 겸용 유선 진공청소기 Shark Navigator Lift-Away Professional(모델 NV356E V5, 미국 120V/1200W)입니다. (Amazon 신품가 $199.99)
+• HEPA 필터 · Anti-Allergen Complete Seal 적용
+• 본체 분리형(Lift-Away)으로 계단·소파·구석 청소 편리
+• 카펫 브러시롤 ON/OFF 전환 가능 (마루·카펫 모두 사용)
+• 미개봉 새 여분 필터 2개(Dttery) 함께 드립니다.`
+
 const DRYING_RACK_DESCRIPTION = `이케아(IKEA) JÄLL 접이식 스탠드 빨래건조대 화이트 2개입니다. 접어서 보관하기 좋고 상태 깨끗합니다.`
 
 const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + Black Clover 캐디백)입니다.
@@ -515,6 +521,20 @@ const ITEM_UPDATES = {
     artCount: 0,
     images: [photo('items/itm_022/1.jpg')],
     description: KETTLE_DESCRIPTION,
+  },
+  itm_023: {
+    rev: 1,
+    title: 'Shark 내비게이터 리프트어웨이 프로페셔널 청소기 (NV356E)',
+    price: 45,
+    originalPrice: null,
+    priceNote: '새 여분 필터 2팩 포함 · 카펫/마루 겸용',
+    artCount: 0,
+    images: [
+      photo('items/itm_023/1.jpg'),
+      photo('items/itm_023/2.jpg'),
+      photo('items/itm_023/3.jpg'),
+    ],
+    description: SHARK_VACUUM_DESCRIPTION,
   },
   itm_024: {
     rev: 1,
@@ -827,7 +847,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 10
+export const SEED_VERSION = 11
 
 export function seedData() {
   return {
