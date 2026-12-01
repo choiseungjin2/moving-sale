@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (38 items) from the user's
+// Seed content: the real moving-sale list (40 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -59,6 +59,8 @@ const RAW = [
   [36, '자전거 (2대)', '스포츠', 'bike', 3, false],
   [37, '헬멧 (2개)', '스포츠', 'box', 2, false],
   [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
+  [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
+  [40, '마이크로 맥시 디럭스 킥보드 2대', '유아/완구', 'kids', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -122,6 +124,30 @@ const XBACK_CHAIR_DESCRIPTION = `크림 화이트 프레임과 원목 좌판 투
 
 • 참고 신품가: 약 $280 (4개 세트 기준)`
 
+const TV_DESCRIPTION = `삼성 55인치 커브드 4K UHD 스마트 TV (모델명 UN55KU650DF, 2016년 8월 제조)입니다. 스탠드, 전원 케이블, 한국어 표기 삼성 정품 리모컨(AA59-00598A) 모두 함께 드립니다.
+
+[주요 스펙]
+• 화면: 55인치 커브드 4K UHD (3840 × 2160)
+• 연결 단자: HDMI × 3 (ARC 지원) · USB × 2 · Optical 광출력 · LAN · Component/AV · 안테나
+• 전원: AC 110–120V ~ 50/60Hz (193W)
+• 참고 출시가: 약 $999`
+
+const COFFEE_DESCRIPTION = `월마트 Mainstays 12컵 드립 커피머신(모델명 MS402550614-06)입니다. 유리 포트에 사용감(물때 등)이 있어 저렴하게 올립니다.
+
+[주요 스펙]
+• 용량: 최대 12컵 유리 카라페 · 추출 중 잠시 따를 수 있는 Pause & Serve 지원
+• 전원: 120V 60Hz 900W
+• 참고 신품가: 약 $15`
+
+const CAMP_CHAIR_DESCRIPTION = `콜맨(Coleman) 알루미늄 프레임 접이식 하이백 메쉬 캠핑의자 2개입니다. 야외 사용감(천 변색 및 좌석 메쉬 부분 작은 해짐/흠집)이 많아 2개 일괄로 저렴하게 드립니다.`
+
+const KICKBOARD_DESCRIPTION = `스위스 마이크로(Micro) 맥시 디럭스 3륜 킥보드 2대(틸 블루 / 코랄 레드)입니다. 사용감은 있으나 주행·브레이크 모두 정상 작동합니다.
+
+[주요 스펙 (Micro Maxi Deluxe)]
+• 추천 연령/하중: 유치원~초등 저학년 (만 5~12세) · 최대 하중 50kg (110lb)
+• 핸들 높이 조절 가능 (약 67~91cm) · 린투스티어(체중 이동 조향) 3륜 구조
+• 참고 신품가: 대당 $139.99 (2대 약 $280)`
+
 const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입니다.
 
 [구성 및 상태]
@@ -144,6 +170,21 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // Owner-written listing updates. `rev` bumps when the content below changes so a
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
+  itm_006: {
+    rev: 2,
+    title: '삼성 55인치 커브드 4K UHD 스마트 TV (UN55KU650DF)',
+    price: 100,
+    originalPrice: null,
+    priceNote: '스탠드 · 한국어 삼성 리모컨 · 전원선 포함',
+    artCount: 0,
+    images: [
+      photo('items/itm_006/1.jpg'),
+      photo('items/itm_006/2.jpg'),
+      photo('items/itm_006/3.jpg'),
+      photo('items/itm_006/4.jpg'),
+    ],
+    description: TV_DESCRIPTION,
+  },
   itm_007: {
     rev: 2,
     title: 'Brother 흑백 레이저 복합기 (HL-L2390DW)',
@@ -191,6 +232,20 @@ const ITEM_UPDATES = {
     ],
     description: PIANO_DESCRIPTION,
   },
+  itm_019: {
+    rev: 2,
+    title: '월마트 Mainstays 12컵 드립 커피머신',
+    price: 5,
+    originalPrice: null,
+    priceNote: '사용감 있음 · 12컵 유리 포트',
+    artCount: 0,
+    images: [
+      photo('items/itm_019/1.jpg'),
+      photo('items/itm_019/2.jpg'),
+      photo('items/itm_019/3.jpg'),
+    ],
+    description: COFFEE_DESCRIPTION,
+  },
   itm_025: {
     rev: 3,
     title: '이케아 POÄNG 어린이 암체어 (2개)',
@@ -227,6 +282,32 @@ const ITEM_UPDATES = {
     ],
     description: XBACK_CHAIR_DESCRIPTION,
   },
+  itm_039: {
+    rev: 1,
+    title: '콜맨(Coleman) 접이식 캠핑의자 2개',
+    category: '스포츠',
+    price: 10,
+    originalPrice: null,
+    priceNote: '2개 일괄 $10 (개당 $5 · 사용감 많음)',
+    artCount: 0,
+    images: [photo('items/itm_039/1.jpg'), photo('items/itm_039/2.jpg')],
+    description: CAMP_CHAIR_DESCRIPTION,
+  },
+  itm_040: {
+    rev: 1,
+    title: '마이크로 맥시 디럭스(Micro Maxi Deluxe) 킥보드 2대',
+    category: '유아/완구',
+    price: 50,
+    originalPrice: null,
+    priceNote: '2대 일괄 $50 (개당 $25 · 1대만 구매 시 $30)',
+    artCount: 0,
+    images: [
+      photo('items/itm_040/1.jpg'),
+      photo('items/itm_040/2.jpg'),
+      photo('items/itm_040/3.jpg'),
+    ],
+    description: KICKBOARD_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -255,7 +336,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 2
+export const SEED_VERSION = 3
 
 export function seedData() {
   return {
