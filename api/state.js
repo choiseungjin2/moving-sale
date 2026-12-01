@@ -254,6 +254,15 @@ function adminPinOf(req, body) {
   return cleanText(body?.adminPin || header, 16)
 }
 
+const MAX_PIN_FAILURES = 15
+
+const pinFailKey = (ip) => `moving-sale:pinfail:${ip}`
+
+const clientIp = (req) =>
+  String(req.headers?.['x-forwarded-for'] || req.headers?.['x-real-ip'] || 'unknown')
+    .split(',')[0]
+    .trim() || 'unknown'
+
 function isAdmin(req, body) {
   const expected = String(process.env.ADMIN_PIN || DEFAULT_ADMIN_PIN)
   const given = adminPinOf(req, body)
@@ -272,6 +281,22 @@ const promoteEntry = (entry) => {
     reservation: next ? { ...next, createdAt: next.createdAt || now, promotedAt: now } : null,
     waitlist,
   }
+}
+
+/**
+ * Admin PIN check with a per-IP throttle: the PIN is only 4 digits, and what it
+ * protects is other people's names and phone numbers.
+ */
+async function adminAuth(req, body) {
+  const ip = clientIp(req)
+  const failures = Number(await redis(['GET', pinFailKey(ip)])) || 0
+  if (failures >= MAX_PIN_FAILURES) return { ok: false, throttled: true }
+  if (isAdmin(req, body)) return { ok: true, throttled: false }
+  if (adminPinOf(req, body)) {
+    const next = await redis(['INCR', pinFailKey(ip)])
+    if (Number(next) === 1) await redis(['EXPIRE', pinFailKey(ip), String(15 * 60)])
+  }
+  return { ok: false, throttled: false }
 }
 
 /* -------------------------------------------------------------------- main */
@@ -294,9 +319,17 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      const admin = isAdmin(req, null)
+      const wantsAdmin = Boolean(adminPinOf(req, null))
+      const auth = wantsAdmin ? await adminAuth(req, null) : { ok: false, throttled: false }
+      if (auth.throttled) {
+        return send(res, 429, {
+          ok: false,
+          error: 'pin_locked',
+          message: 'PIN 입력 시도가 너무 많아요. 15분 뒤에 다시 시도해 주세요.',
+        })
+      }
       const state = await loadState()
-      return send(res, 200, admin ? adminView(state) : publicView(state))
+      return send(res, 200, auth.ok ? adminView(state) : publicView(state))
     }
 
     if (req.method === 'POST') return await handlePost(req, res)
@@ -428,7 +461,15 @@ async function handlePost(req, res) {
   if (!ADMIN_ACTIONS.includes(action)) {
     return send(res, 400, { ok: false, error: 'unknown_action' })
   }
-  if (!isAdmin(req, body)) {
+  const auth = await adminAuth(req, body)
+  if (auth.throttled) {
+    return send(res, 429, {
+      ok: false,
+      error: 'pin_locked',
+      message: 'PIN 입력 시도가 너무 많아요. 15분 뒤에 다시 시도해 주세요.',
+    })
+  }
+  if (!auth.ok) {
     return send(res, 401, { ok: false, error: 'unauthorized', message: '관리자 PIN이 올바르지 않습니다.' })
   }
 
