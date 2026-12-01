@@ -72,8 +72,8 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
         <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
           <div className="grid md:grid-cols-[1.05fr_1fr]">
             {/* gallery */}
-            <div className="bg-paper-2 md:border-r md:border-line/70">
-              <div className="md:sticky md:top-0">
+            <div className="md:border-r md:border-line/70">
+              <div className="bg-paper-2 md:sticky md:top-0">
               {/* Real photos keep their own aspect (portrait 3:4 or landscape 4:3)
                   so nothing gets cropped; illustrations use a 4:3 frame. */}
               <div
