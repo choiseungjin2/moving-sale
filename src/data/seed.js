@@ -37,6 +37,7 @@ const RAW = [
   [18, '밥통 (2개)', '주방가전', 'pot', 2, false],
   [19, '커피머신', '주방가전', 'coffee', 2, false],
   [20, '꽃병', '인테리어', 'vase', 2, false],
+  [46, '블라스코프 원목 3인용 소파 (무료 나눔)', '대형가구', 'box', 0, true],
   [21, '주방용품', '주방', 'kitchen', 2, false],
   [22, '티팟 (2개)', '주방', 'kitchen', 2, false],
   [23, '카펫청소기', '생활가전', 'vacuum', 2, false],
@@ -297,6 +298,10 @@ const DUTCH_OVEN_DESCRIPTION = `다크 그린 컬러에 크리스마스 트리 �
 [특징 및 상태]
 • 내부 아이보리 에나멜 코팅에 긁힘이나 착색 없이 거의 새 제품처럼 깨끗합니다.
 • 찌개·스튜·수육 등 보온이 필요한 요리에 좋고 테이블에 그대로 올려도 예쁩니다.`
+
+const VASE_DESCRIPTION = `2025년산 이케아 유리 꽃병 2개 세트(오렌지 버블 505.837.12, 투명 플루티드 PÅDRAG 104.709.91)입니다. 거의 새 것처럼 깨끗합니다.`
+
+const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코프(blåskov) 3인용 패브릭 소파입니다. 쿠션 옆면 솔기 뜯어진 부분이 있어 소파 커버를 씌우거나 수선해 쓰실 분께 무료로 나눕니다.`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -717,6 +722,35 @@ const ITEM_UPDATES = {
     ],
     description: DUTCH_OVEN_DESCRIPTION,
   },
+  itm_020: {
+    rev: 1,
+    title: '이케아 유리 꽃병 2개 (505.837.12 · PÅDRAG)',
+    price: 8,
+    originalPrice: null,
+    priceNote: '개당 $5 · 2개 일괄 $8',
+    artCount: 0,
+    images: [
+      photo('items/itm_020/1.jpg'),
+      photo('items/itm_020/2.jpg'),
+      photo('items/itm_020/3.jpg'),
+    ],
+    description: VASE_DESCRIPTION,
+  },
+  itm_046: {
+    rev: 1,
+    title: '블라스코프(blåskov) 원목 3인용 소파 (무료 나눔)',
+    category: '대형가구',
+    price: 0,
+    originalPrice: null,
+    priceNote: '무료 나눔 · 대형 픽업(1/23~26)',
+    artCount: 0,
+    images: [
+      photo('items/itm_046/1.jpg'),
+      photo('items/itm_046/2.jpg'),
+      photo('items/itm_046/3.jpg'),
+    ],
+    description: SOFA_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -750,7 +784,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 8
+export const SEED_VERSION = 9
 
 export function seedData() {
   return {

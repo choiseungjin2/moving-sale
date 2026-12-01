@@ -2,30 +2,36 @@ import { useEffect, useMemo, useRef, useState } from 'react'
 import ItemArt from './ItemArt.jsx'
 import { Confirm, Field, Icon, Segmented } from './ui.jsx'
 import { DEFAULT_SETTINGS, seedData, seedItems } from '../data/seed.js'
-import { SCENES, STATUS, itemBadge, itemNo, money, sceneLabel, shortDate } from '../lib/sale.js'
+import { SCENES, STATUS, itemBadge, itemNo, money, priceLabel, sceneLabel, shortDate } from '../lib/sale.js'
 import { clearSaved, downloadJson, readJsonFile, storageBytes } from '../lib/storage.js'
 
 const SESSION_KEY = 'moving-sale.admin.session'
 
 /* ------------------------------------------------------------------- gate */
 
-function PinGate({ settings, onUnlock, onExit }) {
+function PinGate({ onVerify, onExit }) {
   const [value, setValue] = useState('')
   const [wrong, setWrong] = useState(false)
+  const busy = useRef(false)
 
-  useEffect(() => {
-    if (value.length !== 4) return
-    if (value === String(settings.pin || '1234')) {
-      onUnlock()
-      return
-    }
+  const check = async (candidate) => {
+    if (busy.current) return
+    busy.current = true
+    const ok = await onVerify(candidate)
+    busy.current = false
+    if (ok) return
     setWrong(true)
-    const timer = window.setTimeout(() => {
+    window.setTimeout(() => {
       setValue('')
       setWrong(false)
     }, 800)
-    return () => window.clearTimeout(timer)
-  }, [value, settings.pin, onUnlock])
+  }
+
+  const onChange = (raw) => {
+    const next = raw.replace(/[^0-9]/g, '').slice(0, 4)
+    setValue(next)
+    if (next.length === 4) check(next)
+  }
 
   return (
     <div className="grid min-h-screen place-items-center px-4">
@@ -36,17 +42,24 @@ function PinGate({ settings, onUnlock, onExit }) {
         <h1 className="mt-4 text-[19px] font-extrabold tracking-tight">관리자 페이지</h1>
         <p className="mt-1 text-[12px] text-ink-soft">PIN 4자리를 입력해 주세요.</p>
 
-        <input
-          value={value}
-          onChange={(event) => setValue(event.target.value.replace(/[^0-9]/g, '').slice(0, 4))}
-          inputMode="numeric"
-          type="password"
-          autoFocus
-          placeholder="••••"
-          className={`mt-5 w-full rounded-2xl border bg-white px-4 py-3.5 text-center text-[22px] font-bold tracking-[0.4em] outline-none transition ${
-            wrong ? 'border-red-400 ring-4 ring-red-100' : 'border-line focus:border-accent/70 focus:ring-4 focus:ring-accent/10'
-          }`}
-        />
+        <form
+          onSubmit={(event) => {
+            event.preventDefault()
+            if (value.length === 4) check(value)
+          }}
+        >
+          <input
+            value={value}
+            onChange={(event) => onChange(event.target.value)}
+            inputMode="numeric"
+            type="password"
+            autoFocus
+            placeholder="••••"
+            className={`mt-5 w-full rounded-2xl border bg-white px-4 py-3.5 text-center text-[22px] font-bold tracking-[0.4em] outline-none transition ${
+              wrong ? 'border-red-400 ring-4 ring-red-100' : 'border-line focus:border-accent/70 focus:ring-4 focus:ring-accent/10'
+            }`}
+          />
+        </form>
 
         <p className={`mt-2 h-4 text-[11.5px] font-semibold ${wrong ? 'text-red-600' : 'text-ink-soft/80'}`}>
           {wrong ? 'PIN이 달라요. 다시 입력해 주세요.' : '기본 PIN은 1234입니다.'}
@@ -345,7 +358,7 @@ function ItemRow({ item, settings, onStatus, onEdit, onDelete }) {
         </p>
         <p className="truncate text-[13px] font-bold leading-snug">{item.title}</p>
         <p className="mt-0.5 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] text-ink-soft">
-          <span className="font-extrabold text-ink">{money(item.price) ?? '가격 미정'}</span>
+          <span className="font-extrabold text-ink">{priceLabel(item) === '가격 문의' ? '가격 미정' : priceLabel(item)}</span>
           {badge ? (
             <span className="inline-flex items-center gap-0.5">
               <Icon name="package" className="h-3 w-3" />
@@ -650,17 +663,282 @@ function DataPanel({ data, onReplace, notify }) {
           </div>
         </dl>
         <p className="mt-3 rounded-lg bg-paper px-3 py-2 text-[11px] leading-relaxed text-ink-soft">
-          서버가 없는 구조라 이 브라우저에만 저장됩니다. 다른 기기·방문자에게도 같은 내용을 보여주려면 JSON을
-          내보내 사이트에 포함하거나, Supabase 같은 백엔드를 연결하면 됩니다.
+          매물 정보는 이 브라우저에 저장되고, 예약·대기·일괄 양도 신청은 서버(Redis)에 저장되어 모든 방문자에게
+          같은 상태로 보입니다.
         </p>
       </section>
     </div>
   )
 }
 
+/* --------------------------------------------------------------- requests */
+
+const timeText = (iso) => {
+  if (!iso) return ''
+  const d = new Date(iso)
+  if (Number.isNaN(d.getTime())) return ''
+  return d.toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })
+}
+
+function RequestsPanel({ data, shared, sharedOn, onAction, onRefresh, notify }) {
+  const [confirm, setConfirm] = useState(null)
+  const [busyId, setBusyId] = useState('')
+
+  const rows = useMemo(() => {
+    const map = shared?.items || {}
+    return Object.entries(map)
+      .map(([id, row]) => ({ id, row, item: data.items.find((entry) => entry.id === id) }))
+      .filter(({ row }) => row && (row.status !== 'available' || (row.waitlist || []).length > 0))
+      .sort((a, b) => (a.item?.no ?? 999) - (b.item?.no ?? 999))
+  }, [shared, data.items])
+
+  const bulk = useMemo(
+    () => (shared?.bulkRequests || []).filter((row) => row.status !== 'done'),
+    [shared],
+  )
+
+  const run = async (key, action, payload) => {
+    setBusyId(key)
+    const result = await onAction(action, payload)
+    setBusyId('')
+    if (result?.ok) notify?.('처리했어요')
+    return result
+  }
+
+  if (!sharedOn) {
+    return (
+      <section className="mt-4">
+        <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기 · 일괄 양도</h2>
+        <p className="mt-3 rounded-xl border border-dashed border-line bg-white/70 px-4 py-6 text-center text-[12.5px] leading-relaxed text-ink-soft">
+          실시간 저장소가 연결되지 않아 예약·대기 신청을 받을 수 없어요.
+          <br />
+          `/api/state`와 Redis 연결을 확인해 주세요. (이 브라우저에서는 로컬 데이터만 사용합니다)
+        </p>
+      </section>
+    )
+  }
+
+  const reserved = rows.filter(({ row }) => row.status === 'reserved').length
+  const waiting = rows.reduce((sum, { row }) => sum + (row.waitlist?.length || 0), 0)
+
+  return (
+    <section className="mt-4 space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-2">
+        <div>
+          <h2 className="text-[17px] font-extrabold tracking-tight">예약 · 대기 · 일괄 양도</h2>
+          <p className="mt-0.5 text-[11.5px] text-ink-soft">
+            예약중 {reserved} · 대기 {waiting}명 · 일괄 양도 신청 {bulk.length}건
+          </p>
+        </div>
+        <button type="button" onClick={() => onRefresh?.()} className="btn-soft">
+          <Icon name="database" className="h-3.5 w-3.5" />
+          새로고침
+        </button>
+      </div>
+
+      {rows.length === 0 ? (
+        <p className="rounded-xl border border-dashed border-line bg-white/70 px-4 py-8 text-center text-[12.5px] text-ink-soft">
+          아직 예약·대기 신청이 없어요.
+        </p>
+      ) : (
+        <div className="space-y-2">
+          {rows.map(({ id, row, item }) => (
+            <div key={id} className="card p-3">
+              <div className="flex flex-wrap items-start justify-between gap-2">
+                <div className="min-w-0">
+                  <p className="flex items-center gap-1 text-[10px] font-semibold text-ink-soft">
+                    <span className="font-mono">{item ? itemNo(item) : id}</span>
+                    <span className="text-ink-soft/40">·</span>
+                    <span className="truncate">{item?.category || ''}</span>
+                  </p>
+                  <p className="truncate text-[13px] font-bold leading-snug">{item?.title || id}</p>
+                </div>
+                <span
+                  className={`shrink-0 rounded-lg border px-2 py-1 text-[11px] font-bold ${STATUS[item?.status]?.chip || ''}`}
+                >
+                  {row.status === 'reserved' ? '예약중' : row.status === 'sold' ? '판매완료' : '판매중'}
+                </span>
+              </div>
+
+              {row.reservation ? (
+                <div className="mt-2 rounded-lg bg-reserve-soft/60 px-2.5 py-2">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wide text-reserve">예약자</p>
+                  <p className="mt-0.5 text-[12.5px] font-bold text-ink">
+                    {row.reservation.name}
+                    <span className="ml-1.5 font-semibold text-ink-soft">{row.reservation.contact}</span>
+                  </p>
+                  {row.reservation.note ? (
+                    <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{row.reservation.note}</p>
+                  ) : null}
+                  <p className="mt-0.5 text-[10.5px] text-ink-soft/80">{timeText(row.reservation.createdAt)}</p>
+                </div>
+              ) : null}
+
+              {row.waitlist?.length ? (
+                <div className="mt-2 rounded-lg bg-paper px-2.5 py-2">
+                  <p className="text-[10.5px] font-bold uppercase tracking-wide text-ink-soft">
+                    대기 {row.waitlist.length}명
+                  </p>
+                  <ol className="mt-1 space-y-1">
+                    {row.waitlist.map((person, index) => (
+                      <li key={`${person.contact}-${index}`} className="text-[11.5px] leading-snug text-ink">
+                        <span className="font-bold text-ink-soft">{index + 1}.</span>{' '}
+                        <span className="font-semibold">{person.name}</span>{' '}
+                        <span className="text-ink-soft">{person.contact}</span>
+                        {person.note ? <span className="text-ink-soft/80"> · {person.note}</span> : null}
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : null}
+
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {row.status === 'reserved' ? (
+                  <button
+                    type="button"
+                    disabled={busyId === id}
+                    onClick={() => run(id, 'promote_waitlist', { itemId: id })}
+                    className="btn-soft py-1.5 text-[11.5px]"
+                  >
+                    <Icon name="right" className="h-3.5 w-3.5" />
+                    {row.waitlist?.length ? '불발 → 다음 대기자' : '예약 취소 (판매중으로)'}
+                  </button>
+                ) : null}
+                {row.reservation ? (
+                  <button
+                    type="button"
+                    disabled={busyId === id}
+                    onClick={() => run(id, 'cancel_reservation', { itemId: id })}
+                    className="btn-soft py-1.5 text-[11.5px]"
+                  >
+                    예약 취소
+                  </button>
+                ) : null}
+                {row.status !== 'sold' ? (
+                  <button
+                    type="button"
+                    disabled={busyId === id}
+                    onClick={() => run(id, 'mark_sold', { itemId: id })}
+                    className="btn-soft py-1.5 text-[11.5px]"
+                  >
+                    <Icon name="check" className="h-3.5 w-3.5" />
+                    판매 완료
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    disabled={busyId === id}
+                    onClick={() => run(id, 'reopen', { itemId: id })}
+                    className="btn-soft py-1.5 text-[11.5px]"
+                  >
+                    다시 판매중
+                  </button>
+                )}
+                <button
+                  type="button"
+                  disabled={busyId === id}
+                  onClick={() => setConfirm({ action: 'reset_item', itemId: id, title: item?.title || id })}
+                  className="btn-soft py-1.5 text-[11.5px] text-red-600"
+                >
+                  <Icon name="trash" className="h-3.5 w-3.5" />
+                  신청 기록 삭제
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      <div>
+        <h3 className="text-[14px] font-extrabold tracking-tight">일괄 양도 신청 ({bulk.length})</h3>
+        <p className="mt-0.5 text-[11.5px] text-ink-soft">~12/15 일괄 양도 우선 · 이후 개별 확정</p>
+        {bulk.length === 0 ? (
+          <p className="mt-2 rounded-xl border border-dashed border-line bg-white/70 px-4 py-6 text-center text-[12px] text-ink-soft">
+            아직 일괄 양도 신청이 없어요.
+          </p>
+        ) : (
+          <div className="mt-2 space-y-2">
+            {bulk.map((row) => (
+              <div key={row.id} className="card p-3">
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <span
+                      className={`inline-flex rounded-md px-1.5 py-0.5 text-[10.5px] font-bold ${
+                        row.type === 'with_car'
+                          ? 'bg-accent-soft text-accent'
+                          : 'bg-sell-soft text-sell'
+                      }`}
+                    >
+                      {row.type === 'with_car' ? '차량 포함 전체' : '살림 전체 (차량 제외)'}
+                    </span>
+                    <p className="mt-1 text-[13px] font-bold text-ink">
+                      {row.name}
+                      <span className="ml-1.5 font-semibold text-ink-soft">{row.contact}</span>
+                    </p>
+                    {row.note ? (
+                      <p className="mt-0.5 text-[11.5px] leading-relaxed text-ink-soft">{row.note}</p>
+                    ) : null}
+                    <p className="mt-0.5 text-[10.5px] text-ink-soft/80">{timeText(row.createdAt)}</p>
+                  </div>
+                  <div className="flex shrink-0 gap-1.5">
+                    <button
+                      type="button"
+                      disabled={busyId === row.id}
+                      onClick={() => run(row.id, 'complete_bulk', { id: row.id })}
+                      className="btn-soft py-1.5 text-[11.5px]"
+                    >
+                      완료 처리
+                    </button>
+                    <button
+                      type="button"
+                      disabled={busyId === row.id}
+                      onClick={() => setConfirm({ action: 'remove_bulk', id: row.id, title: `${row.name} 신청` })}
+                      className="btn-soft py-1.5 text-[11.5px] text-red-600"
+                    >
+                      <Icon name="trash" className="h-3.5 w-3.5" />
+                      삭제
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <Confirm
+        open={!!confirm}
+        danger
+        title="정말 지울까요?"
+        message={confirm ? `“${confirm.title}” 의 신청 기록을 서버에서 지웁니다. 되돌릴 수 없어요.` : ''}
+        confirmLabel="삭제"
+        onClose={() => setConfirm(null)}
+        onConfirm={async () => {
+          if (!confirm) return
+          if (confirm.action === 'remove_bulk') await run(confirm.id, 'remove_bulk', { id: confirm.id })
+          else await run(confirm.itemId, 'reset_item', { itemId: confirm.itemId })
+          setConfirm(null)
+        }}
+      />
+    </section>
+  )
+}
+
 /* ------------------------------------------------------------------ admin */
 
-export default function AdminPage({ data, update, notify, onExit }) {
+export default function AdminPage({
+  data,
+  update,
+  notify,
+  onExit,
+  shared,
+  sharedOn,
+  adminAction,
+  refreshShared,
+  verifyPin,
+  unlockAdmin,
+  lockAdmin,
+}) {
   const [authed, setAuthed] = useState(() => sessionStorage.getItem(SESSION_KEY) === '1')
   const [tab, setTab] = useState('items')
   const [editing, setEditing] = useState(null) // null | 'new' | item
@@ -682,15 +960,31 @@ export default function AdminPage({ data, update, notify, onExit }) {
     [items],
   )
 
-  const unlock = () => {
+  // pull contacts as soon as the admin view is open
+  useEffect(() => {
+    if (authed && sharedOn) refreshShared?.()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [authed, sharedOn])
+
+  const unlock = (pin) => {
     sessionStorage.setItem(SESSION_KEY, '1')
+    unlockAdmin?.(pin)
     setAuthed(true)
   }
 
   const logout = () => {
     sessionStorage.removeItem(SESSION_KEY)
+    lockAdmin?.()
     setAuthed(false)
   }
+
+  const requestCount = useMemo(() => {
+    const map = shared?.items || {}
+    const reserved = Object.values(map).filter((row) => row.status === 'reserved').length
+    const waiting = Object.values(map).reduce((sum, row) => sum + (row.waitlist?.length || 0), 0)
+    const bulk = (shared?.bulkRequests || []).filter((row) => row.status !== 'done').length
+    return reserved + waiting + bulk
+  }, [shared])
 
   const saveItem = (item) => {
     update((prev) => {
@@ -716,7 +1010,26 @@ export default function AdminPage({ data, update, notify, onExit }) {
     notify('저장했어요')
   }
 
-  const changeStatus = (id, status) => {
+  const changeStatus = async (id, status) => {
+    if (sharedOn) {
+      const row = shared?.items?.[id]
+      if (status === 'sold') {
+        const result = await adminAction?.('mark_sold', { itemId: id })
+        if (result?.ok) notify('판매완료로 바꿨어요')
+        return
+      }
+      if (status === 'selling') {
+        if (row?.reservation || row?.waitlist?.length) {
+          notify('예약·대기 정리는 예약 탭에서 해주세요')
+          return
+        }
+        return
+      }
+      if (status === 'reserved') {
+        notify('예약은 방문자가 [예약하기]로 신청해요')
+      }
+      return
+    }
     update((prev) => ({
       ...prev,
       updatedAt: new Date().toISOString(),
@@ -756,7 +1069,16 @@ export default function AdminPage({ data, update, notify, onExit }) {
   }
 
   if (!authed) {
-    return <PinGate settings={settings} onUnlock={unlock} onExit={onExit} />
+    return (
+      <PinGate
+        onVerify={async (pin) => {
+          const ok = await verifyPin(pin)
+          if (ok) unlock(pin)
+          return ok
+        }}
+        onExit={onExit}
+      />
+    )
   }
 
   return (
@@ -785,6 +1107,11 @@ export default function AdminPage({ data, update, notify, onExit }) {
         <nav className="no-scrollbar mt-4 flex gap-1.5 overflow-x-auto rounded-xl border border-line bg-white p-1">
           {[
             { key: 'items', label: `매물 관리 (${items.length})`, icon: 'grid' },
+            {
+              key: 'requests',
+              label: sharedOn ? `예약 · 대기${requestCount ? ` (${requestCount})` : ''}` : '예약 · 대기',
+              icon: 'clock',
+            },
             { key: 'settings', label: '기본 설정', icon: 'settings' },
             { key: 'data', label: '데이터', icon: 'database' },
           ].map((entry) => (
@@ -837,8 +1164,20 @@ export default function AdminPage({ data, update, notify, onExit }) {
 
             <p className="mt-4 rounded-xl bg-white/70 px-3.5 py-2.5 text-[11px] leading-relaxed text-ink-soft">
               상태를 바꾸면 사이트 목록에 바로 반영됩니다. 예약중·판매완료 매물은 목록 아래쪽에 모여 보여요.
+              {sharedOn ? ' 예약·대기·판매완료 처리는 [예약 · 대기] 탭에서 해주세요.' : ''}
             </p>
           </section>
+        ) : null}
+
+        {tab === 'requests' ? (
+          <RequestsPanel
+            data={data}
+            shared={shared}
+            sharedOn={sharedOn}
+            onAction={adminAction}
+            onRefresh={refreshShared}
+            notify={notify}
+          />
         ) : null}
 
         {tab === 'settings' ? (

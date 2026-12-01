@@ -37,6 +37,13 @@ export const money = (value) => {
 
 export const priceText = (item) => money(item?.price) ?? '가격 문의'
 
+/** Price shown on cards and detail: 0 becomes 무료 나눔 instead of $0. */
+export const priceLabel = (item) => {
+  const price = item?.price
+  if (price !== null && price !== undefined && price !== '' && Number(price) === 0) return '무료 나눔'
+  return priceText(item)
+}
+
 export const discountRate = (price, original) => {
   const p = Number(price)
   const o = Number(original)
