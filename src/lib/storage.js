@@ -42,6 +42,10 @@ export function normalizeData(input) {
 
   return {
     version: 2,
+    seedVersion: Math.max(0, Number(input.seedVersion) || 0),
+    removedSeedIds: Array.isArray(input.removedSeedIds)
+      ? input.removedSeedIds.filter((id) => typeof id === 'string' && id.trim())
+      : [],
     updatedAt: input.updatedAt || new Date().toISOString(),
     settings,
     items: cleaned,
@@ -69,27 +73,46 @@ const SEED_CONTENT_FIELDS = [
  * never touched, and items the owner added by hand are left as they are.
  */
 export function applySeedRevisions(data) {
-  const fresh = new Map(seedData().items.map((item) => [item.id, item]))
+  const seed = seedData()
+  const fresh = new Map(seed.items.map((item) => [item.id, item]))
   let changed = false
   const items = data.items.map((stored) => {
-    const seed = fresh.get(stored.id)
-    if (!seed || (Number(seed.rev) || 0) <= (Number(stored.rev) || 0)) return stored
+    const next = fresh.get(stored.id)
+    if (!next || (Number(next.rev) || 0) <= (Number(stored.rev) || 0)) return stored
     changed = true
     const patch = {}
     SEED_CONTENT_FIELDS.forEach((field) => {
-      if (seed[field] !== undefined) patch[field] = seed[field]
+      if (next[field] !== undefined) patch[field] = next[field]
     })
     return {
       ...stored,
       ...patch,
-      images: Array.isArray(seed.images) ? [...seed.images] : stored.images,
-      rev: seed.rev,
+      images: Array.isArray(next.images) ? [...next.images] : stored.images,
+      rev: next.rev,
       status: stored.status,
       views: stored.views,
       createdAt: stored.createdAt,
     }
   })
-  return changed ? { ...data, updatedAt: new Date().toISOString(), items } : data
+
+  // A listing that was added to seed.js after this visitor saved their copy
+  // exists only in localStorage's absence, so append it. Only owner-curated
+  // listings (rev > 0) are appended, and anything the owner deleted from
+  // /#/admin is skipped, so nothing the visitor removed comes back.
+  const storedVersion = Math.max(0, Number(data.seedVersion) || 0)
+  if (storedVersion < (Number(seed.seedVersion) || 0)) {
+    const known = new Set(items.map((item) => item.id))
+    const removed = new Set(data.removedSeedIds || [])
+    seed.items.forEach((item) => {
+      if (known.has(item.id) || removed.has(item.id)) return
+      if (!(Number(item.rev) || 0)) return
+      items.push({ ...clone(item), images: [...(item.images || [])] })
+      changed = true
+    })
+  }
+
+  const seedVersion = Math.max(storedVersion, Number(seed.seedVersion) || 0)
+  return changed ? { ...data, seedVersion, updatedAt: new Date().toISOString(), items } : data
 }
 
 export function loadData() {

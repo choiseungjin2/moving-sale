@@ -74,9 +74,11 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
             {/* gallery */}
             <div className="bg-paper-2 md:border-r md:border-line/70">
               <div className="md:sticky md:top-0">
+              {/* Real photos keep their own aspect (portrait 3:4 or landscape 4:3)
+                  so nothing gets cropped; illustrations use a 4:3 frame. */}
               <div
-                className={`relative w-full overflow-hidden ${
-                  current.type === 'url' ? 'aspect-[3/4]' : 'aspect-[4/3]'
+                className={`relative w-full overflow-hidden bg-paper-2 ${
+                  current.type === 'url' ? '' : 'aspect-[4/3]'
                 }`}
               >
                 {current.type === 'url' ? (
@@ -85,7 +87,7 @@ export default function ItemDetail({ item, settings, onClose, onInquire }) {
                     alt={item.title}
                     loading="lazy"
                     referrerPolicy="no-referrer"
-                    className="h-full w-full object-cover"
+                    className="mx-auto block h-auto max-h-[74vh] w-full object-contain"
                   />
                 ) : (
                   <ItemArt art={current.art} variant={current.variant} frame={false} className="h-full w-full" />

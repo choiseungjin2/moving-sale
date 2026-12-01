@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import ItemArt from './ItemArt.jsx'
 import { Confirm, Field, Icon, Segmented } from './ui.jsx'
-import { DEFAULT_SETTINGS, seedData } from '../data/seed.js'
+import { DEFAULT_SETTINGS, seedData, seedItems } from '../data/seed.js'
 import { SCENES, STATUS, itemBadge, itemNo, money, sceneLabel, shortDate } from '../lib/sale.js'
 import { clearSaved, downloadJson, readJsonFile, storageBytes } from '../lib/storage.js'
 
@@ -725,11 +725,18 @@ export default function AdminPage({ data, update, notify, onExit }) {
   }
 
   const removeItem = (id) => {
-    update((prev) => ({
-      ...prev,
-      updatedAt: new Date().toISOString(),
-      items: prev.items.filter((row) => row.id !== id),
-    }))
+    update((prev) => {
+      // Remember a deleted seed listing so a later seed update never re-adds it.
+      const removedSeedIds = seedItems.some((item) => item.id === id)
+        ? [...new Set([...(prev.removedSeedIds || []), id])]
+        : prev.removedSeedIds
+      return {
+        ...prev,
+        updatedAt: new Date().toISOString(),
+        removedSeedIds,
+        items: prev.items.filter((row) => row.id !== id),
+      }
+    })
     setDeleting(null)
     setEditing(null)
     notify('삭제했어요')

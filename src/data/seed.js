@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (37 items) from the user's
+// Seed content: the real moving-sale list (38 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -58,6 +58,7 @@ const RAW = [
   [35, '옷걸이', '생활용품', 'hanger', 2, false],
   [36, '자전거 (2대)', '스포츠', 'bike', 3, false],
   [37, '헬멧 (2개)', '스포츠', 'box', 2, false],
+  [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -74,6 +75,40 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 8
 • 2026-10-21 (77,073 mi): 합성유 오일·필터, 엔진/캐빈 에어필터 교체
 
 참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
+
+const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다. (비흡연·반려동물 없는 가정 사용)
+
+[구성 안내]
+• 식탁 본체 (상태 양호)
+• 원하시면 사진 속 갈색 원목 의자 4개 무료로 함께 드립니다 (사용감 많음)
+
+[주요 스펙 (IKEA EKEDALEN)]
+• 크기: 길이 120 cm (확장 시 180 cm) × 폭 80 cm × 높이 75 cm (47¼" / 70⅞" × 31½" × 29½")
+• 다리가 모서리에 고정된 구조라 확장 시에도 의자 배치가 편합니다`
+
+const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 오크 우드)입니다. 전용 벤치 의자까지 함께 드립니다.
+
+[주요 스펙 (Donner DDP-60)]
+• 건반: 88건반 풀사이즈 세미웨이티드 (터치 감응)
+• 음원: 128동시발음 · 128가지 음색 · 83가지 리듬 · 47곡 데모 · 8가지 리버브
+• 기능: 내장 30W (15W × 2) 스테레오 스피커 · 메트로놈 · 녹음 · 듀얼 모드
+• 연결: 3페달 유닛 · 헤드폰 단자 · USB-MIDI · AUX IN
+• 크기/무게: 51.8" × 11.6" × 30.1" (약 131.5 × 29.5 × 76.4 cm) · 약 18.5 kg`
+
+const KIDS_CHAIR_DESCRIPTION = `이케아 POÄNG 어린이용 암체어 2개입니다. 자작나무 프레임에 사파리 동물 패턴 쿠션이며, 커버는 분리해서 세탁기 세탁이 가능합니다. 팔걸이에 작은 스티커 2개 외 전체적으로 깔끔합니다.
+
+[주요 스펙 (IKEA POÄNG Kid's)]
+• 권장 연령: 만 3~6세
+• 크기: 폭 47 × 깊이 56 × 높이 68 cm (좌석 높이 24 cm)`
+
+const GYM_BALL_DESCRIPTION = `홈트레이닝·스트레칭용 짐볼입니다. 사용에 따른 생활 스크래치가 있으나 바람 빠짐이나 기능 이상은 없습니다.`
+
+const XBACK_CHAIR_DESCRIPTION = `크림 화이트 프레임과 원목 좌판 투톤 디자인의 X-백 식탁의자 4개 세트입니다. 튼튼하고 전체적으로 깔끔합니다.
+
+[실측 사이즈]
+• 전체 높이: 약 108 cm (42.5")
+• 좌석 높이: 약 47 cm (18.5")
+• 좌석 깊이: 약 52 cm (20.5")`
 
 const PRINTER_DESCRIPTION = `Brother 흑백 레이저 복합기 (HL-L2390DW)입니다. 비흡연·반려동물 없는 가정에서 깔끔하게 사용했습니다.
 
@@ -112,6 +147,71 @@ const ITEM_UPDATES = {
     ],
     description: PRINTER_DESCRIPTION,
   },
+  itm_011: {
+    rev: 2,
+    title: '이케아 4~6인 확장형 식탁 (EKEDALEN · 의자 4개 무료 포함)',
+    price: 110,
+    originalPrice: 299,
+    priceNote: '원하시면 사진 속 원목 의자 4개 무료 포함 (사용감 있음)',
+    artCount: 0,
+    images: [
+      photo('items/itm_011/1.jpg'),
+      photo('items/itm_011/2.jpg'),
+      photo('items/itm_011/3.jpg'),
+    ],
+    description: TABLE_DESCRIPTION,
+  },
+  itm_015: {
+    rev: 2,
+    title: 'Donner DDP-60 88건반 전자피아노 (전용 의자 포함)',
+    price: 190,
+    originalPrice: 400,
+    priceNote: '전용 벤치 의자 · 3페달 유닛 포함',
+    artCount: 0,
+    images: [
+      photo('items/itm_015/1.jpg'),
+      photo('items/itm_015/2.jpg'),
+      photo('items/itm_015/3.jpg'),
+      photo('items/itm_015/4.jpg'),
+    ],
+    description: PIANO_DESCRIPTION,
+  },
+  itm_025: {
+    rev: 2,
+    title: '이케아 POÄNG 어린이 암체어 (2개)',
+    price: 50,
+    originalPrice: 140,
+    priceNote: '2개 일괄 $50 (개당 $25 · 1개만 구매 시 $30)',
+    artCount: 0,
+    images: [photo('items/itm_025/1.jpg'), photo('items/itm_025/2.jpg')],
+    description: KIDS_CHAIR_DESCRIPTION,
+  },
+  itm_034: {
+    rev: 2,
+    title: '짐볼 (그레이)',
+    price: 5,
+    originalPrice: 18,
+    priceNote: '생활 스크래치 있음',
+    artCount: 0,
+    images: [photo('items/itm_034/1.jpg')],
+    description: GYM_BALL_DESCRIPTION,
+  },
+  itm_038: {
+    rev: 1,
+    category: '가구',
+    title: '원목 X-백 식탁의자 (4개 세트)',
+    price: 100,
+    originalPrice: 280,
+    priceNote: '4개 일괄 $100 (개당 $25)',
+    artCount: 0,
+    images: [
+      photo('items/itm_038/1.jpg'),
+      photo('items/itm_038/2.jpg'),
+      photo('items/itm_038/3.jpg'),
+      photo('items/itm_038/4.jpg'),
+    ],
+    description: XBACK_CHAIR_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -137,9 +237,15 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
   return { ...base, ...(ITEM_UPDATES[base.id] || {}) }
 })
 
+// Bumped whenever seed.js gains a brand-new listing (not just edits), so a
+// returning visitor's localStorage copy also receives items it never saw.
+// Entries appended this way must carry a `rev` (see ITEM_UPDATES).
+export const SEED_VERSION = 2
+
 export function seedData() {
   return {
     version: 2,
+    seedVersion: SEED_VERSION,
     updatedAt: new Date().toISOString(),
     settings: { ...DEFAULT_SETTINGS },
     items: seedItems.map((item) => ({ ...item, images: [...(item.images || [])] })),
