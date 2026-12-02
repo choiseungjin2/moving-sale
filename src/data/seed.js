@@ -66,6 +66,7 @@ const RAW = [
   [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
   [47, '쿠쿠 6인용 전기압력밥솥 (CRP-P0609S)', '주방가전', 'pot', 0, false],
+  [48, 'Conair 1875W 헤어드라이어', '뷰티가전', 'box', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -270,6 +271,10 @@ const CUCKOO_P0609S_DESCRIPTION = `CUCKOO 6인용 고압 전기압력밥솥(모�
 • 백미·쾌속·잡곡·현미·죽·누룽지·찜·자동세척 등 12가지 메뉴 + 예약 취사
 • 분리형 스테인리스 내커버 (세척 편리)
 • 정상 작동하며 내솥·내커버 등 전반적인 사용감은 사진 그대로입니다.`
+
+const CONAIR_DRYER_DESCRIPTION = `Conair 1875W 유선 헤어드라이어(블랙)입니다. 미국 120V 정품(ALCI 누전차단 안전플러그 적용)이며 정상 작동합니다. (신품가 $15~$20)
+• 풍량 HIGH / OFF / LOW 조절 + 쿨샷(Cool Shot) 버튼
+• 집중 노즐 2개 포함 (본체 장착 1개 + 여분 1개)`
 
 const KETTLE_DESCRIPTION = `COSORI 1.7L 투명 유리 전기 주전자(미국 120V)입니다. 작동 정상이며 생활 사용감 감안해 저렴히 올립니다.`
 
@@ -837,6 +842,17 @@ const ITEM_UPDATES = {
     ],
     description: CUCKOO_P0609S_DESCRIPTION,
   },
+  itm_048: {
+    rev: 1,
+    title: 'Conair 1875W 헤어드라이어',
+    category: '뷰티가전',
+    price: 5,
+    originalPrice: null,
+    priceNote: '미국 120V · 집중 노즐 2개 포함',
+    artCount: 0,
+    images: [photo('items/itm_048/1.jpg')],
+    description: CONAIR_DRYER_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -870,7 +886,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 12
+export const SEED_VERSION = 13
 
 export function seedData() {
   return {
