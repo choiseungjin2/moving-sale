@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (45 items) from the user's
+// Seed content: the real moving-sale list (42 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -65,6 +65,7 @@ const RAW = [
   [43, 'Snow Buddies 36인치 눈썰매 (2개)', '스포츠', 'box', 3, false],
   [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
+  [47, '쿠쿠 6인용 전기압력밥솥 (CRP-P0609S)', '주방가전', 'pot', 0, false],
 ]
 
 const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
@@ -263,6 +264,12 @@ const RICE_COOKER_DESCRIPTION = `쿠쿠(CUCKOO) 6인용 IH 전기압력밥솥(�
 [특징 및 상태]
 • 변압기 없이 미국 콘센트에 바로 꽂아 쓰는 120V 제품입니다.
 • 내솥 코팅 벗겨짐 없이 깨끗하며 정상 작동합니다(외관 생활 사용감 있음).`
+
+const CUCKOO_P0609S_DESCRIPTION = `CUCKOO 6인용 고압 전기압력밥솥(모델 CRP-P0609S, 블랙/코퍼)입니다. 변압기 없이 미국 콘센트(120V/60Hz, 890W)에 바로 꽂아 쓰는 정품이며 한국산입니다. (Amazon 신품가 $248.42)
+• 6인용(생쌀 기준 6컵 / 취사 시 약 12컵), 한국어/영어/중국어 음성 안내
+• 백미·쾌속·잡곡·현미·죽·누룽지·찜·자동세척 등 12가지 메뉴 + 예약 취사
+• 분리형 스테인리스 내커버 (세척 편리)
+• 정상 작동하며 내솥·내커버 등 전반적인 사용감은 사진 그대로입니다.`
 
 const KETTLE_DESCRIPTION = `COSORI 1.7L 투명 유리 전기 주전자(미국 120V)입니다. 작동 정상이며 생활 사용감 감안해 저렴히 올립니다.`
 
@@ -814,6 +821,22 @@ const ITEM_UPDATES = {
     ],
     description: SOFA_DESCRIPTION,
   },
+  itm_047: {
+    rev: 1,
+    title: '쿠쿠 6인용 전기압력밥솥 (CRP-P0609S)',
+    category: '주방가전',
+    price: 45,
+    originalPrice: null,
+    priceNote: '미국 120V 정품 · 6인용(한국산)',
+    artCount: 0,
+    images: [
+      photo('items/itm_047/1.jpg'),
+      photo('items/itm_047/2.jpg'),
+      photo('items/itm_047/3.jpg'),
+      photo('items/itm_047/4.jpg'),
+    ],
+    description: CUCKOO_P0609S_DESCRIPTION,
+  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -847,7 +870,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 11
+export const SEED_VERSION = 12
 
 export function seedData() {
   return {
