@@ -94,7 +94,10 @@ const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. �
 • 크기: 길이 120 cm (확장 시 180 cm) × 폭 80 cm × 높이 75 cm (47¼" / 70⅞" × 31½" × 29½")
 • 다리가 모서리에 고정된 구조라 확장 시에도 의자 배치가 편합니다
 
-• 참고 신품가: 약 $299 (식탁 단품)`
+• 참고 신품가: 약 $299 (식탁 단품)
+
+[픽업 안내]
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
 
 const HAY_TABLE_DESCRIPTION = `덴마크 디자인 브랜드 HAY의 대표 스테디셀러, 토마스 벤첸(Thomas Bentzen) 디자인의 DLM (Don't Leave Me) 포터블 사이드/테이블입니다. 상판 중앙의 손잡이를 잡고 침대 옆·소파 옆 등 원하는 공간으로 가볍게 들고 옮길 수 있고, 세 개의 기울어진 다리가 의외로 단단하게 받쳐 줍니다.
 
@@ -119,7 +122,10 @@ const PIANO_DESCRIPTION = `Donner DDP-60 88건반 디지털 피아노(라이트 
 • 연결: 3페달 유닛 · 헤드폰 단자 · USB-MIDI · AUX IN
 • 크기/무게: 51.8" × 11.6" × 30.1" (약 131.5 × 29.5 × 76.4 cm) · 약 18.5 kg
 
-• 참고 신품가: 약 $400 (본체 기준, 의자 별도)`
+• 참고 신품가: 약 $400 (본체 기준, 의자 별도)
+
+[픽업 안내]
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
 
 const KIDS_CHAIR_DESCRIPTION = `이케아 POÄNG 어린이용 암체어 2개입니다. 자작나무 프레임에 사파리 동물 패턴 쿠션이며, 커버는 분리해서 세탁기 세탁이 가능합니다. 팔걸이에 작은 스티커 2개 외 전체적으로 깔끔합니다.
 
@@ -148,7 +154,10 @@ const TV_DESCRIPTION = `삼성 55인치 커브드 4K UHD 스마트 TV (모델명
 • 화면: 55인치 커브드 4K UHD (3840 × 2160)
 • 연결 단자: HDMI × 3 (ARC 지원) · USB × 2 · Optical 광출력 · LAN · Component/AV · 안테나
 • 전원: AC 110–120V ~ 50/60Hz (193W)
-• 참고 출시가: 약 $999`
+• 참고 출시가: 약 $999
+
+[픽업 안내]
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
 
 const COFFEE_DESCRIPTION = `월마트 Mainstays 12컵 드립 커피머신(모델명 MS402550614-06)입니다. 유리 포트에 사용감(물때 등)이 있어 저렴하게 올립니다.
 
@@ -240,7 +249,10 @@ const DESK_SET_DESCRIPTION = `이케아(IKEA) LINNMON 화이트 1인 책상과 �
 
 [상태]
 • 기능·구조 튼튼하며 사용에 문제 없습니다.
-• 책상 상판 가운데 작은 스티커/까짐 자국과 앞면 모서리 연필 자국 등 생활 사용감이 있어 가격에 반영했습니다(사진 참고).`
+• 책상 상판 가운데 작은 스티커/까짐 자국과 앞면 모서리 연필 자국 등 생활 사용감이 있어 가격에 반영했습니다(사진 참고).
+
+[픽업 안내]
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
 
 const HUMIDIFIER_DESCRIPTION = `물을 끓여 내보내는 위생적인 Livatro 가열식 스팀 가습기 (LVHD3001W, 미국 120V / 500W)입니다.
 
@@ -300,9 +312,9 @@ const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + B
 
 const HELMET_DESCRIPTION = `Schwinn 바이올렛/퍼플 자전거 헬멧 2개입니다. 뒤쪽 다이얼로 머리 둘레 핏 조절 가능하며, 겉면·내부 폼과 스트랩 모두 매우 깨끗합니다.`
 
-const HOWIZ_DRAWER_DESCRIPTION = `한샘 하우즈(HANSSEM HOWIZ) 패브릭 텍스처 크림 아이보리 4단 서랍장입니다. 틈새·아이방 수납에 활용하기 좋고 서랍 레일·안팎 상태 모두 매우 깨끗합니다.`
+const HOWIZ_DRAWER_DESCRIPTION = `한샘 하우즈(HANSSEM HOWIZ) 패브릭 텍스처 크림 아이보리 4단 서랍장입니다. 틈새·아이방 수납에 활용하기 좋고 서랍 레일·안팎 상태 모두 매우 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
 
-const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다.`
+const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
 
 const BIKE_PUMP_DESCRIPTION = `Schwinn Cyclone Max 고압 자전거 스탠드 펌프(SW79761TG)입니다. 제품 택도 떼지 않은 새 상품급 컨디션이며 최대 160 PSI, 슈레더·프레스타 듀얼 헤드, 압력 게이지, 공·튜브용 어댑터 내장되어 있습니다.`
 
@@ -322,13 +334,13 @@ const DUTCH_OVEN_DESCRIPTION = `다크 그린 컬러에 크리스마스 트리 �
 
 const VASE_DESCRIPTION = `2025년산 이케아 유리 꽃병 2개 세트(오렌지 버블 505.837.12, 투명 플루티드 PÅDRAG 104.709.91)입니다. 거의 새 것처럼 깨끗합니다.`
 
-const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코프(blåskov) 3인용 패브릭 소파입니다. 쿠션 옆면 솔기 뜯어진 부분이 있어 소파 커버를 씌우거나 수선해 쓰실 분께 무료로 나눕니다.`
+const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코프(blåskov) 3인용 패브릭 소파입니다. 쿠션 옆면 솔기 뜯어진 부분이 있어 소파 커버를 씌우거나 수선해 쓰실 분께 무료로 나눕니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드리며 2인 방문을 권장합니다.`
 
 const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 2930, 55.6 × 38.7 × 65.1cm)입니다. 반투명 서랍 3칸 모두 여닫힘 부드럽고 안팎 깨끗합니다.`
 
-const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/23~1/26) 조건입니다.`
+const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
-const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건입니다.`
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -886,7 +898,7 @@ export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'it
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 13
+export const SEED_VERSION = 14
 
 export function seedData() {
   return {
