@@ -55,13 +55,11 @@ const RAW = [
   [33, '가습기', '생활가전', 'appliance', 2, false],
   [34, '짐볼', '스포츠', 'ball', 2, false],
   [35, '옷걸이', '생활용품', 'hanger', 2, false],
-  [36, '자전거 (2대)', '스포츠', 'bike', 3, false],
-  [37, '헬멧 (2개)', '스포츠', 'box', 2, false],
+  [36, 'OUTROAD 어린이 접이식 자전거 2대 풀세트', '스포츠', 'bike', 0, false],
   [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
   [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
   [40, '마이크로 맥시 디럭스 킥보드 2대', '유아/완구', 'kids', 0, false],
   [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
-  [42, 'Schwinn Cyclone Max 자전거 플로어 펌프', '스포츠', 'box', 4, false],
   [43, 'Snow Buddies 36인치 눈썰매 (2개)', '스포츠', 'box', 3, false],
   [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
@@ -298,6 +296,26 @@ const SHARK_VACUUM_DESCRIPTION = `미국 인기 카펫·마루 겸용 유선 진
 
 const DRYING_RACK_DESCRIPTION = `이케아(IKEA) JÄLL 접이식 스탠드 빨래건조대 화이트 2개입니다. 접어서 보관하기 좋고 상태 깨끗합니다.`
 
+const BIKE_SET_DESCRIPTION = `Max4out 어린이 접이식 자전거 2대(파랑 · 핑크)와 함께 쓰던 헬멧·펌프·자물쇠까지 한 번에 드리는 풀세트입니다. 프레임 데칼은 OUTROAD로 들어가 있습니다.
+
+[구성품]
+① 어린이 접이식 자전거 2대
+• 핑크: Max4out 18인치 접이식 (구매가 $109.98) — 초등 저학년용
+• 파랑: Max4out 아동용 블루 (구매가 $79.99) — 핑크보다 한 단계 작은 사이즈
+• 벨 · 반사판 · 핸드 브레이크 장착
+• 접이식 프레임이라 차량 트렁크에 적재하기 편합니다
+② 4자리 번호 케이블 자물쇠 1개
+③ Schwinn 자전거 헬멧 2개 (퍼플/바이올렛)
+• 뒤쪽 다이얼로 머리 둘레 핏 조절 · 겉면과 내부 폼 깨끗합니다
+④ Schwinn Cyclone Max 고압 플로어 펌프 (SW79761TG)
+• 제품 택 포함 새 상품급 · 최대 160 PSI
+• 슈레더·프레스타 듀얼 헤드 및 압력 게이지
+
+[상태]
+• 실물 상태는 사진과 같으며 생활 사용감이 있습니다
+
+• 참고 신품가: 자전거 2대 구매가 $189.97 ($109.98 + $79.99) · 헬멧·펌프·자물쇠 포함 약 $240 이상`
+
 const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + Black Clover 캐디백)입니다.
 
 [구성]
@@ -310,13 +328,9 @@ const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + B
 [상태]
 • 그립·헤드·가방 전반적으로 깔끔하며 바로 라운딩·연습 가능합니다.`
 
-const HELMET_DESCRIPTION = `Schwinn 바이올렛/퍼플 자전거 헬멧 2개입니다. 뒤쪽 다이얼로 머리 둘레 핏 조절 가능하며, 겉면·내부 폼과 스트랩 모두 매우 깨끗합니다.`
-
 const HOWIZ_DRAWER_DESCRIPTION = `한샘 하우즈(HANSSEM HOWIZ) 패브릭 텍스처 크림 아이보리 4단 서랍장입니다. 틈새·아이방 수납에 활용하기 좋고 서랍 레일·안팎 상태 모두 매우 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
 
 const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
-
-const BIKE_PUMP_DESCRIPTION = `Schwinn Cyclone Max 고압 자전거 스탠드 펌프(SW79761TG)입니다. 제품 택도 떼지 않은 새 상품급 컨디션이며 최대 160 PSI, 슈레더·프레스타 듀얼 헤드, 압력 게이지, 공·튜브용 어댑터 내장되어 있습니다.`
 
 const SLED_DESCRIPTION = `코스트코 Snow Buddies 36인치(약 91cm) 폼 눈썰매 2개(펭귄·레서판다)입니다. 바닥 비닐/라벨 그대로 붙어 있는 거의 새 제품이며 손잡이·끌줄 모두 튼튼합니다(3세 이상, 최대 68kg).`
 
@@ -680,20 +694,26 @@ const ITEM_UPDATES = {
     images: [photo('items/itm_034/1.jpg')],
     description: GYM_BALL_DESCRIPTION,
   },
-  itm_037: {
+  itm_036: {
     rev: 1,
-    title: 'Schwinn 자전거 헬멧 (2개)',
-    price: 15,
+    title: 'OUTROAD 어린이 접이식 자전거 2대 풀세트 (헬멧·펌프·자물쇠)',
+    category: '스포츠',
+    price: 75,
     originalPrice: null,
-    priceNote: '개당 $8 · 2개 일괄 $15',
+    priceNote: '자전거 2대 + 헬멧 2개 + 펌프 + 자물쇠 일괄 $75',
     artCount: 0,
     images: [
-      photo('items/itm_037/1.jpg'),
-      photo('items/itm_037/2.jpg'),
-      photo('items/itm_037/3.jpg'),
-      photo('items/itm_037/4.jpg'),
+      photo('items/itm_036/1.jpg'),
+      photo('items/itm_036/2.jpg'),
+      photo('items/itm_036/3.jpg'),
+      photo('items/itm_036/4.jpg'),
+      photo('items/itm_036/5.jpg'),
+      photo('items/itm_036/6.jpg'),
+      photo('items/itm_036/7.jpg'),
+      photo('items/itm_036/8.jpg'),
+      photo('items/itm_036/9.jpg'),
     ],
-    description: HELMET_DESCRIPTION,
+    description: BIKE_SET_DESCRIPTION,
   },
   itm_038: {
     rev: 3,
@@ -747,22 +767,6 @@ const ITEM_UPDATES = {
     artCount: 0,
     images: [photo('items/itm_041/1.jpg'), photo('items/itm_041/2.jpg')],
     description: RUG_DESCRIPTION,
-  },
-  itm_042: {
-    rev: 1,
-    title: 'Schwinn Cyclone Max 자전거 플로어 펌프',
-    category: '스포츠',
-    price: 15,
-    originalPrice: null,
-    priceNote: '택 포함 새 상품급 · 160 PSI',
-    artCount: 0,
-    images: [
-      photo('items/itm_042/1.jpg'),
-      photo('items/itm_042/2.jpg'),
-      photo('items/itm_042/3.jpg'),
-      photo('items/itm_042/4.jpg'),
-    ],
-    description: BIKE_PUMP_DESCRIPTION,
   },
   itm_043: {
     rev: 1,
@@ -893,12 +897,12 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 // Listings the owner pulled from the sale after they had already been seeded.
 // A returning visitor's saved copy drops these on the next visit, and the
 // append step below never re-adds them.
-export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'itm_026']
+export const REMOVED_SEED_IDS = ['itm_003', 'itm_008', 'itm_016', 'itm_017', 'itm_026', 'itm_037', 'itm_042']
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 14
+export const SEED_VERSION = 15
 
 export function seedData() {
   return {
