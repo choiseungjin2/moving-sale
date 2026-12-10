@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (42 items) from the user's
+// Seed content: the real moving-sale list (33 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
