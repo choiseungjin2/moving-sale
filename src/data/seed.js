@@ -69,9 +69,6 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 81,45
 • 2026-04-09 (70,147 mi): 오일·필터 교체 및 냉각수 플러시
 • 2026-10-21 (77,073 mi): 합성유 오일·필터, 엔진/캐빈 에어필터 교체
 
-[참고]
-• 아주 추운 날에는 시동 직후 계기판 연료 게이지가 흐릿하게 보일 수 있으나, 10~15분 주행하면 정상으로 표시됩니다.
-
 가격 $14,000 (네고 가능)입니다. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
 const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다.
@@ -298,7 +295,7 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
   itm_001: {
-    rev: 2,
+    rev: 3,
     title: '2018 Honda HR-V LX (81,457 mi)',
     category: '차량',
     price: 14000,
@@ -741,7 +738,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 17
+export const SEED_VERSION = 18
 
 export function seedData() {
   return {
