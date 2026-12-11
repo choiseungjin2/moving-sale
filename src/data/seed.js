@@ -735,6 +735,7 @@ export const REMOVED_SEED_IDS = [
   'itm_004', 'itm_015', 'itm_018', 'itm_033', 'itm_036', 'itm_040', 'itm_043', 'itm_047',
   'itm_009',
   'itm_013',
+  'itm_048',
 ]
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
