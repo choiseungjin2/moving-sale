@@ -1,4 +1,4 @@
-// Seed content: the real moving-sale list (33 items) from the user's
+// Seed content: the real moving-sale list (30 items) from the user's
 // "귀국 짐 정리" doc. Everything here is editable from /#/admin.
 
 export const DEFAULT_SETTINGS = {
@@ -24,17 +24,15 @@ export const DEFAULT_SETTINGS = {
 
 // [no, title, category, art scene, photo count, heavy pickup window]
 const RAW = [
-  [1, '2018 Honda HR-V LX (80,500 mi)', '차량', 'car', 4, false],
+  [1, '2018 Honda HR-V LX (81,457 mi)', '차량', 'car', 5, false],
   [2, '티테이블', '가구', 'dining', 2, false],
   [5, '골프채 (여성용 1세트)', '스포츠', 'golf', 2, false],
   [6, 'TV', '가전', 'tv', 3, true],
   [7, '프린터', '가전', 'printer', 2, false],
-  [9, '이케아 빨래랙 (2개)', '수납', 'shelf', 2, false],
   [10, '이케아 1인 테이블 · 의자', '대형가구', 'dining', 3, true],
   [11, '이케아 식탁', '대형가구', 'dining', 3, true],
   [12, '큰 조명 (3개)', '조명', 'lamp', 2, false],
-  [13, '작은 스탠드 (1개)', '조명', 'lamp', 2, false],
-  [14, '책꽂이', '대형가구', 'books', 2, true],
+  [14, '이케아 KALLAX 2×2 책꽂이', '대형가구', 'books', 2, true],
   [19, '커피머신', '주방가전', 'coffee', 2, false],
   [20, '꽃병', '인테리어', 'vase', 2, false],
   [46, '블라스코프 원목 3인용 소파 (무료 나눔)', '대형가구', 'box', 0, true],
@@ -56,13 +54,12 @@ const RAW = [
   [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
   [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
-  [48, 'Conair 1875W 헤어드라이어', '뷰티가전', 'box', 0, false],
 ]
 
-const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 80,500마일입니다.
+const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 81,457마일입니다 (2026-12-10 기준). 1월 말 인도 시점에는 약 83,500마일이 될 예정입니다.
 
 [구매 및 운행 이력]
-• 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 29,500 mi 운행
+• 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 30,500 mi 운행
 • 보유 중 무사고
 • Carfax 기준 미조치 리콜 0건 · VA 등록 2027-07-31까지 유효
 
@@ -72,7 +69,10 @@ const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 약 8
 • 2026-04-09 (70,147 mi): 오일·필터 교체 및 냉각수 플러시
 • 2026-10-21 (77,073 mi): 합성유 오일·필터, 엔진/캐빈 에어필터 교체
 
-참고 시세 약 $13,500. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
+[참고]
+• 아주 추운 날에는 시동 직후 계기판 연료 게이지가 흐릿하게 보일 수 있으나, 10~15분 주행하면 정상으로 표시됩니다.
+
+가격 $14,000 (네고 가능)입니다. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
 const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다.
 
@@ -87,7 +87,9 @@ const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. �
 • 참고 신품가: 약 $299 (식탁 단품)
 
 [픽업 안내]
-• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
 const HAY_TABLE_DESCRIPTION = `덴마크 디자인 브랜드 HAY의 대표 스테디셀러, 토마스 벤첸(Thomas Bentzen) 디자인의 DLM (Don't Leave Me) 포터블 사이드/테이블입니다. 상판 중앙의 손잡이를 잡고 침대 옆·소파 옆 등 원하는 공간으로 가볍게 들고 옮길 수 있고, 세 개의 기울어진 다리가 의외로 단단하게 받쳐 줍니다.
 
@@ -98,6 +100,7 @@ const HAY_TABLE_DESCRIPTION = `덴마크 디자인 브랜드 HAY의 대표 스�
 
 [상태]
 • 상판 등에 생활 사용감과 스크래치가 있습니다 (사진 3 참고)
+• 사용감으로 인한 약간의 변색(누리끼리해짐)이 있어 가격을 $30로 낮췄습니다
 • 구조적으로 튼튼하고 사용에 전혀 문제없습니다
 • 참고 신품가: 미국 리테일 약 $195~$243 (한국 정품 약 30만 원대)`
 
@@ -107,7 +110,9 @@ const KIDS_CHAIR_DESCRIPTION = `이케아 POÄNG 어린이용 암체어 2개입�
 • 권장 연령: 만 3~6세
 • 크기: 폭 47 × 깊이 56 × 높이 68 cm (좌석 높이 24 cm)
 
-• 참고 신품가: 개당 $69.99 (2개 약 $140)`
+• 참고 신품가: 개당 $69.99 (2개 약 $140)
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
 const GYM_BALL_DESCRIPTION = `홈트레이닝·스트레칭용 짐볼입니다. 사용에 따른 생활 스크래치가 있으나 바람 빠짐이나 기능 이상은 없습니다.
 
@@ -167,7 +172,9 @@ const RUG_DESCRIPTION = `이케아 SKOGSDUVA 그린 하이파일 러그입니다
 [상태]
 • 생활 사용감 있음
 
-• 참고 신품가: IKEA 미국 정가 $69.99`
+• 참고 신품가: IKEA 미국 정가 $69.99
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
 const VACUUM_DESCRIPTION = `LG 코드제로 A9 무선청소기입니다. 미국 110V 정품 전원 어댑터를 포함해 바로 사용하실 수 있습니다.
 
@@ -208,18 +215,14 @@ const DESK_SET_DESCRIPTION = `이케아(IKEA) LINNMON 화이트 1인 책상과 �
 • 책상 상판 가운데 작은 스티커/까짐 자국과 앞면 모서리 연필 자국 등 생활 사용감이 있어 가격에 반영했습니다(사진 참고).
 
 [픽업 안내]
-• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).`
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
 const FLOOR_LAMP_DESCRIPTION = `이케아 스타일 플로어 스탠드 조명 총 3개입니다. (미국 120V, 모두 정상 점등 확인)
 • 2구 스탠드(상단 업라이트 + 하단 독서등): 실버 1개, 블랙 1개
 • 1구 업라이트 스탠드: 블랙 1개
 개별 구매(개당 $8) 또는 3개 일괄($20) 모두 가능합니다.`
-
-const DESK_LAMP_DESCRIPTION = `아이 책상이나 침대 협탁에 두기 좋은 스카이블루 컬러 구즈넥 스탠드입니다. 상단 로터리 스위치로 켜고 끄며 정상 점등 확인했습니다.`
-
-const CONAIR_DRYER_DESCRIPTION = `Conair 1875W 유선 헤어드라이어(블랙)입니다. 미국 120V 정품(ALCI 누전차단 안전플러그 적용)이며 정상 작동합니다. (신품가 $15~$20)
-• 풍량 HIGH / OFF / LOW 조절 + 쿨샷(Cool Shot) 버튼
-• 집중 노즐 2개 포함 (본체 장착 1개 + 여분 1개)`
 
 const KETTLE_DESCRIPTION = `COSORI 1.7L 투명 유리 전기 주전자(미국 120V)입니다. 작동 정상이며 생활 사용감 감안해 저렴히 올립니다.`
 
@@ -228,8 +231,6 @@ const SHARK_VACUUM_DESCRIPTION = `미국 인기 카펫·마루 겸용 유선 진
 • 본체 분리형(Lift-Away)으로 계단·소파·구석 청소 편리
 • 카펫 브러시롤 ON/OFF 전환 가능 (마루·카펫 모두 사용)
 • 미개봉 새 여분 필터 2개(Dttery) 함께 드립니다.`
-
-const DRYING_RACK_DESCRIPTION = `이케아(IKEA) JÄLL 접이식 스탠드 빨래건조대 화이트 2개입니다. 접어서 보관하기 좋고 상태 깨끗합니다.`
 
 const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + Black Clover 캐디백)입니다.
 
@@ -245,7 +246,9 @@ const GOLF_SET_DESCRIPTION = `여성용 골프 입문 풀세트(클럽 10개 + B
 
 const HOWIZ_DRAWER_DESCRIPTION = `한샘 하우즈(HANSSEM HOWIZ) 패브릭 텍스처 크림 아이보리 4단 서랍장입니다. 틈새·아이방 수납에 활용하기 좋고 서랍 레일·안팎 상태 모두 매우 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
 
-const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.`
+const ALEX_CABINET_DESCRIPTION = `이케아(IKEA) ALEX 도어형 수납장 화이트 2개입니다. (신품가 개당 약 $80) 내부 높이 조절 선반과 뒷면 전선 홀이 있어 침대 협탁·책상 옆 수납장으로 쓰기 좋으며 상태 아주 깨끗합니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드려요.
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
 const LODGE_SKILLET_DESCRIPTION = `미국 정품 롯지(Lodge) 12인치 무쇠 주물팬(모델 10SK, Made in USA)입니다.
 
@@ -259,7 +262,9 @@ const DUTCH_OVEN_DESCRIPTION = `다크 그린 컬러에 크리스마스 트리 �
 • 내부 아이보리 에나멜 코팅에 긁힘이나 착색 없이 거의 새 제품처럼 깨끗합니다.
 • 찌개·스튜·수육 등 보온이 필요한 요리에 좋고 테이블에 그대로 올려도 예쁩니다.`
 
-const VASE_DESCRIPTION = `2025년산 이케아 유리 꽃병 2개 세트(오렌지 버블 505.837.12, 투명 플루티드 PÅDRAG 104.709.91)입니다. 거의 새 것처럼 깨끗합니다.`
+const VASE_DESCRIPTION = `2025년산 이케아 유리 꽃병 2개 세트(오렌지 버블 505.837.12, 투명 플루티드 PÅDRAG 104.709.91)입니다. 거의 새 것처럼 깨끗합니다.
+
+• 마지막 사진 2장은 제품 참고용 IKEA 공식 이미지입니다.`
 
 const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코프(blåskov) 3인용 패브릭 소파입니다. 쿠션 옆면 솔기 뜯어진 부분이 있어 소파 커버를 씌우거나 수선해 쓰실 분께 무료로 나눕니다. 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드리며 2인 방문을 권장합니다.`
 
@@ -267,7 +272,23 @@ const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 29
 
 const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
-const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
+
+• 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
+
+const KALLAX_SHELF_DESCRIPTION = `이케아(IKEA) KALLAX 2×2 칸 책꽂이(블랙브라운) 단품입니다.
+
+[중요] 사진 속 책과 물건은 포함되지 않습니다. 책꽂이 단품만 판매합니다.
+
+[주요 스펙 (IKEA KALLAX 2×2)]
+• 크기: 77 × 77 × 39 cm (칸 4개)
+• 색상: 블랙브라운
+• 벽에 걸거나 바닥에 세워 두는 두 가지 방식 모두 가능합니다
+
+[픽업 안내]
+• 3층(엘리베이터 없음 · 계단 이동)입니다. 픽업 시 함께 내려드려요 (2인 방문 권장).
+
+• 마지막 사진 2장은 제품 구조·색상 참고용 IKEA 공식 이미지입니다.`
 
 // Photos live in public/ (copied to the site root at build time). BASE_URL keeps
 // the paths working both on Vercel (root) and GitHub Pages (sub-path).
@@ -276,13 +297,30 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // Owner-written listing updates. `rev` bumps when the content below changes so a
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
+  itm_001: {
+    rev: 2,
+    title: '2018 Honda HR-V LX (81,457 mi)',
+    category: '차량',
+    price: 14000,
+    originalPrice: null,
+    priceNote: '네고 가능 · 1월 말 인도 시점 약 83,500 mi 예상',
+    artCount: 0,
+    images: [
+      photo('items/itm_001/1.jpg'),
+      photo('items/itm_001/2.jpg'),
+      photo('items/itm_001/3.jpg'),
+      photo('items/itm_001/4.jpg'),
+      photo('items/itm_001/5.jpg'),
+    ],
+    description: CAR_DESCRIPTION,
+  },
   itm_002: {
-    rev: 1,
+    rev: 2,
     title: 'HAY DLM (Don\'t Leave Me) 사이드 테이블',
     category: '가구',
-    price: 80,
+    price: 30,
     originalPrice: null,
-    priceNote: '덴마크 디자인 브랜드 HAY · 사용감 있음',
+    priceNote: '덴마크 디자인 브랜드 HAY · 사용감·변색 있음',
     artCount: 0,
     images: [
       photo('items/itm_002/1.jpg'),
@@ -292,9 +330,9 @@ const ITEM_UPDATES = {
     description: HAY_TABLE_DESCRIPTION,
   },
   itm_005: {
-    rev: 2,
+    rev: 3,
     title: '여성용 골프채 풀세트 (TaylorMade RBZ + 캐디백)',
-    price: 140,
+    price: 100,
     originalPrice: null,
     priceNote: '드라이버+우드/유틸4+아이언4+퍼터+캐디백 일괄',
     artCount: 0,
@@ -341,7 +379,7 @@ const ITEM_UPDATES = {
     description: PRINTER_DESCRIPTION,
   },
   itm_010: {
-    rev: 2,
+    rev: 3,
     title: '이케아 LINNMON 1인 책상 · 의자 세트',
     category: '대형가구',
     price: 25,
@@ -354,11 +392,12 @@ const ITEM_UPDATES = {
       photo('items/itm_010/4.jpg'),
       photo('items/itm_010/3.jpg'),
       photo('items/itm_010/5.jpg'),
+      photo('items/itm_010/ikea-1.jpg'),
     ],
     description: DESK_SET_DESCRIPTION,
   },
   itm_011: {
-    rev: 4,
+    rev: 5,
     title: '이케아 4~6인 확장형 식탁 (EKEDALEN · 의자 4개 무료 포함)',
     price: 55,
     originalPrice: null,
@@ -368,18 +407,9 @@ const ITEM_UPDATES = {
       photo('items/itm_011/1.jpg'),
       photo('items/itm_011/2.jpg'),
       photo('items/itm_011/3.jpg'),
+      photo('items/itm_011/ikea-1.jpg'),
     ],
     description: TABLE_DESCRIPTION,
-  },
-  itm_009: {
-    rev: 2,
-    title: '이케아 JÄLL 접이식 빨래건조대 (2개)',
-    price: 10,
-    originalPrice: null,
-    priceNote: '개당 $6 · 2개 일괄 $10',
-    artCount: 0,
-    images: [photo('items/itm_009/1.jpg'), photo('items/itm_009/2.jpg')],
-    description: DRYING_RACK_DESCRIPTION,
   },
   itm_012: {
     rev: 3,
@@ -397,15 +427,21 @@ const ITEM_UPDATES = {
     ],
     description: FLOOR_LAMP_DESCRIPTION,
   },
-  itm_013: {
+  itm_014: {
     rev: 1,
-    title: '스카이블루 구즈넥 책상 스탠드',
-    price: 5,
+    title: '이케아 KALLAX 2×2 책꽂이 (블랙브라운)',
+    category: '대형가구',
+    price: 15,
     originalPrice: null,
-    priceNote: '미국 120V · 각도 조절 가능',
+    priceNote: '책꽂이 단품 (사진 속 책·물품 제외)',
     artCount: 0,
-    images: [photo('items/itm_013/1.jpg'), photo('items/itm_013/2.jpg')],
-    description: DESK_LAMP_DESCRIPTION,
+    images: [
+      photo('items/itm_014/1.jpg'),
+      photo('items/itm_014/2.jpg'),
+      photo('items/itm_014/ikea-1.jpg'),
+      photo('items/itm_014/ikea-2.jpg'),
+    ],
+    description: KALLAX_SHELF_DESCRIPTION,
   },
   itm_019: {
     rev: 2,
@@ -462,13 +498,17 @@ const ITEM_UPDATES = {
     description: VACUUM_DESCRIPTION,
   },
   itm_025: {
-    rev: 4,
+    rev: 5,
     title: '이케아 POÄNG 어린이 암체어 (2개)',
     price: 20,
     originalPrice: null,
     priceNote: '2개 일괄 $20 (개당 $10 · 1개만 구매 시 $12)',
     artCount: 0,
-    images: [photo('items/itm_025/1.jpg'), photo('items/itm_025/2.jpg')],
+    images: [
+      photo('items/itm_025/1.jpg'),
+      photo('items/itm_025/2.jpg'),
+      photo('items/itm_025/ikea-1.jpg'),
+    ],
     description: KIDS_CHAIR_DESCRIPTION,
   },
   itm_027: {
@@ -487,13 +527,17 @@ const ITEM_UPDATES = {
     description: DYSON_DESCRIPTION,
   },
   itm_028: {
-    rev: 1,
+    rev: 2,
     title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
     price: 120,
     originalPrice: null,
     priceNote: '매트리스·침대커버 포함 · 대형 픽업(1/23~26)',
     artCount: 0,
-    images: [photo('items/itm_028/1.jpg'), photo('items/itm_028/2.jpg')],
+    images: [
+      photo('items/itm_028/1.jpg'),
+      photo('items/itm_028/2.jpg'),
+      photo('items/itm_028/ikea-1.jpg'),
+    ],
     description: KURA_BED_DESCRIPTION,
   },
   itm_029: {
@@ -521,7 +565,7 @@ const ITEM_UPDATES = {
     description: HOWIZ_DRAWER_DESCRIPTION,
   },
   itm_031: {
-    rev: 2,
+    rev: 3,
     title: '이케아 ALEX 도어 수납장 / 협탁 (2개)',
     price: 35,
     originalPrice: null,
@@ -531,13 +575,14 @@ const ITEM_UPDATES = {
       photo('items/itm_031/3.jpg'),
       photo('items/itm_031/2.jpg'),
       photo('items/itm_031/1.jpg'),
+      photo('items/itm_031/ikea-1.jpg'),
     ],
     description: ALEX_CABINET_DESCRIPTION,
   },
   itm_032: {
-    rev: 1,
+    rev: 2,
     title: '코스트코 퀸사이즈 침대 풀세트 (매트리스+박스+프레임)',
-    price: 90,
+    price: 50,
     originalPrice: null,
     priceNote: '매트리스·박스스프링·스틸프레임·커버 일괄',
     artCount: 0,
@@ -582,14 +627,18 @@ const ITEM_UPDATES = {
     description: CAMP_CHAIR_DESCRIPTION,
   },
   itm_041: {
-    rev: 1,
+    rev: 2,
     title: '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)',
     category: '인테리어',
     price: 15,
     originalPrice: null,
     priceNote: '품번 405.782.78 · 2024년 9월 제조 · 사용감 있음',
     artCount: 0,
-    images: [photo('items/itm_041/1.jpg'), photo('items/itm_041/2.jpg')],
+    images: [
+      photo('items/itm_041/1.jpg'),
+      photo('items/itm_041/2.jpg'),
+      photo('items/itm_041/ikea-1.jpg'),
+    ],
     description: RUG_DESCRIPTION,
   },
   itm_044: {
@@ -608,10 +657,10 @@ const ITEM_UPDATES = {
     description: LODGE_SKILLET_DESCRIPTION,
   },
   itm_045: {
-    rev: 1,
+    rev: 2,
     title: '크리스마스 트리 에나멜 주물 냄비 (더치오븐)',
     category: '주방',
-    price: 15,
+    price: 10,
     originalPrice: null,
     priceNote: '골드 노브 · 내부 코팅 깨끗',
     artCount: 0,
@@ -623,7 +672,7 @@ const ITEM_UPDATES = {
     description: DUTCH_OVEN_DESCRIPTION,
   },
   itm_020: {
-    rev: 1,
+    rev: 2,
     title: '이케아 유리 꽃병 2개 (505.837.12 · PÅDRAG)',
     price: 8,
     originalPrice: null,
@@ -633,6 +682,8 @@ const ITEM_UPDATES = {
       photo('items/itm_020/1.jpg'),
       photo('items/itm_020/2.jpg'),
       photo('items/itm_020/3.jpg'),
+      photo('items/itm_020/ikea-1.jpg'),
+      photo('items/itm_020/ikea-2.jpg'),
     ],
     description: VASE_DESCRIPTION,
   },
@@ -651,17 +702,6 @@ const ITEM_UPDATES = {
     ],
     description: SOFA_DESCRIPTION,
   },
-  itm_048: {
-    rev: 1,
-    title: 'Conair 1875W 헤어드라이어',
-    category: '뷰티가전',
-    price: 5,
-    originalPrice: null,
-    priceNote: '미국 120V · 집중 노즐 2개 포함',
-    artCount: 0,
-    images: [photo('items/itm_048/1.jpg')],
-    description: CONAIR_DRYER_DESCRIPTION,
-  },
 }
 
 export const seedItems = RAW.map(([no, title, category, art, artCount, large]) => {
@@ -672,7 +712,7 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
     category,
     price: null,
     originalPrice: null,
-    priceNote: no === 1 ? '참고 시세 $13,500' : '',
+    priceNote: '',
     status: 'selling',
     art,
     artCount,
@@ -681,8 +721,8 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
     pickupStart: large ? '2027-01-23' : null,
     pickupEnd: large ? '2027-01-26' : null,
     createdAt: '2026-11-30',
-    description: no === 1 ? CAR_DESCRIPTION : '',
-    rev: no === 1 ? 1 : 0,
+    description: '',
+    rev: 0,
   }
   return { ...base, ...(ITEM_UPDATES[base.id] || {}) }
 })
@@ -693,12 +733,14 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
 export const REMOVED_SEED_IDS = [
   'itm_003', 'itm_008', 'itm_016', 'itm_017', 'itm_026', 'itm_037', 'itm_042',
   'itm_004', 'itm_015', 'itm_018', 'itm_033', 'itm_036', 'itm_040', 'itm_043', 'itm_047',
+  'itm_009',
+  'itm_013',
 ]
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 16
+export const SEED_VERSION = 17
 
 export function seedData() {
   return {

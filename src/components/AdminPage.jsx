@@ -194,11 +194,11 @@ function ItemEditor({ item, settings, onSave, onClose, onDelete }) {
             </Field>
           </div>
 
-          <Field label="가격 메모 (선택)" hint="가격이 미정일 때 함께 보여줄 참고 문구 · 예) 참고 시세 $13,500">
+          <Field label="가격 메모 (선택)" hint="가격이 미정일 때 함께 보여줄 참고 문구 · 예) 참고 신품가 $120">
             <input
               value={form.priceNote ?? ''}
               onChange={(event) => set({ priceNote: event.target.value })}
-              placeholder="참고 시세 $13,500"
+              placeholder="참고 신품가 $120"
               className="input"
             />
           </Field>
