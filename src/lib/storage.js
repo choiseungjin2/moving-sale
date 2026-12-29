@@ -15,7 +15,8 @@ export function normalizeData(input) {
   if (!input || typeof input !== 'object') return base
 
   const settings = { ...DEFAULT_SETTINGS, ...(input.settings || {}) }
-  // Force unified pickup window (1/17~1/22, negotiable) over stale localStorage copies.
+  // Force unified pickup window (1/22 전 날짜 협의 가능) over stale localStorage copies.
+  if (settings.pickupStart === '2027-01-17') settings.pickupStart = ''
   if (settings.pickupEnd === '2027-01-26') settings.pickupEnd = '2027-01-22'
   if (settings.largePickupStart === '2027-01-23' || settings.largePickupEnd === '2027-01-26') {
     settings.largePickupStart = ''
@@ -28,10 +29,9 @@ export function normalizeData(input) {
   if (
     !intro ||
     intro === PREVIOUS_INTRO ||
+    intro.includes('1/17~1/22') ||
     intro ===
-      '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다.' ||
-    intro ===
-      '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 픽업 기간은 1/17~1/22 (협의 가능)입니다.'
+      '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다.'
   ) {
     settings.intro = DEFAULT_SETTINGS.intro
   }

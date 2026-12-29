@@ -5,9 +5,9 @@ export const DEFAULT_SETTINGS = {
   title: '무빙세일',
   subtitle: '정든 물건, 좋은 곳으로',
   intro:
-    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 픽업 기간은 1/17~1/22(협의 가능)이며, 일부 물품은 1/22(금) 픽업만 가능합니다.',
+    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 1.22 전 픽업 날짜 협의 가능 (일부 품목은 22일 픽업만 가능).',
   pickupArea: 'Vienna / Tysons, VA (22182)',
-  pickupStart: '2027-01-17',
+  pickupStart: '',
   pickupEnd: '2027-01-22',
   largePickupStart: '',
   largePickupEnd: '',
@@ -261,9 +261,9 @@ const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코�
 
 const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 2930, 55.6 × 38.7 × 65.1cm)입니다. 반투명 서랍 3칸 모두 여닫힘 부드럽고 안팎 깨끗합니다.`
 
-const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/17~1/22, 협의 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
+const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/22(금) 픽업만 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
-const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/17~1/22, 협의 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/22(금) 픽업만 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
 
 • 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
@@ -353,12 +353,14 @@ const ITEM_UPDATES = {
     description: TV_DESCRIPTION,
   },
   itm_007: {
-    rev: 4,
+    rev: 5,
     title: 'Brother 흑백 레이저 복합기 (HL-L2390DW)',
     category: '가전',
     price: 50,
     originalPrice: null,
-    priceNote: '11월 토너 교체 · 미개봉 새 토너 1개 · 레터지 500매 포함',
+    priceNote: '11월 토너 교체 · 미개봉 새 토너 1개 · 레터지 500매 포함 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     art: 'printer',
     artCount: 0,
     images: [
@@ -523,11 +525,13 @@ const ITEM_UPDATES = {
     description: DYSON_DESCRIPTION,
   },
   itm_028: {
-    rev: 3,
+    rev: 4,
     title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
     price: 100,
     originalPrice: null,
-    priceNote: '매트리스·침대커버 포함',
+    priceNote: '매트리스·침대커버 포함 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [
       photo('items/itm_028/1.jpg'),
@@ -576,11 +580,13 @@ const ITEM_UPDATES = {
     description: ALEX_CABINET_DESCRIPTION,
   },
   itm_032: {
-    rev: 2,
+    rev: 3,
     title: '코스트코 퀸사이즈 침대 풀세트 (매트리스+박스+프레임)',
     price: 50,
     originalPrice: null,
-    priceNote: '매트리스·박스스프링·스틸프레임·커버 일괄',
+    priceNote: '매트리스·박스스프링·스틸프레임·커버 일괄 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [photo('items/itm_032/1.jpg'), photo('items/itm_032/2.jpg')],
     description: QUEEN_BED_SET_DESCRIPTION,
@@ -742,7 +748,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 26
+export const SEED_VERSION = 27
 
 export function seedData() {
   return {

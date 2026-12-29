@@ -57,7 +57,9 @@ export function Hero({ settings, counts }) {
   const generalLabel =
     settings.pickupStart && settings.pickupEnd
       ? `${shortDate(settings.pickupStart)}~${shortDate(settings.pickupEnd)} (협의 가능)`
-      : null
+      : settings.pickupEnd
+        ? `${shortDate(settings.pickupEnd)} 전 협의 가능`
+        : null
   const largeLabel = null
 
   return (

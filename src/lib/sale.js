@@ -73,21 +73,24 @@ export const longDate = (iso) => {
   return `${d.getFullYear()}년 ${d.getMonth() + 1}월 ${d.getDate()}일 (${WEEKDAYS[d.getDay()]})`
 }
 
-/** Range label used on badges: "1/17~1/26 픽업" */
+/** Range label used on badges: "1/22 전 협의" or "1/22 픽업" */
 export const pickupBadge = (start, end) => {
   const s = shortDate(start)
   const e = shortDate(end)
-  if (s && e) return `${s}~${e} 픽업`
-  if (s || e) return `${s || e} 픽업`
+  if (s && e) return s === e ? `${s} 픽업` : `${s}~${e} 픽업`
+  if (!s && e) return `${e} 전 협의`
+  if (s) return `${s} 픽업`
   return null
 }
 
-/** Range label used inside the detail sheet: "2027년 1월 17일 (일) ~ 1월 26일 (화)" */
+/** Range label used inside the detail sheet */
 export const pickupRangeText = (start, end) => {
   const s = toDate(start)
   const e = toDate(end)
   if (!s && !e) return null
+  if (!s && e) return `${longDate(end)} 전 (날짜 협의 가능)`
   if (s && e) {
+    if (s.getTime() === e.getTime()) return longDate(start)
     const head = `${s.getFullYear()}년 ${s.getMonth() + 1}월 ${s.getDate()}일 (${WEEKDAYS[s.getDay()]})`
     const tail =
       s.getFullYear() === e.getFullYear() && s.getMonth() === e.getMonth()
