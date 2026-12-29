@@ -8,9 +8,9 @@ export const DEFAULT_SETTINGS = {
     '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다.',
   pickupArea: 'Vienna / Tysons, VA (22182)',
   pickupStart: '2027-01-17',
-  pickupEnd: '2027-01-26',
-  largePickupStart: '2027-01-23',
-  largePickupEnd: '2027-01-26',
+  pickupEnd: '2027-01-22',
+  largePickupStart: '2027-01-17',
+  largePickupEnd: '2027-01-22',
   pickupOnly: true,
   smokeFree: true,
   paymentMethods: 'Zelle / Venmo',
@@ -24,7 +24,7 @@ export const DEFAULT_SETTINGS = {
 
 // [no, title, category, art scene, photo count, heavy pickup window]
 const RAW = [
-  [1, '2018 Honda HR-V LX (81,457 mi)', '차량', 'car', 5, false],
+  [1, '2018 Honda HR-V LX (81,833 mi)', '차량', 'car', 5, false],
   [2, '티테이블', '가구', 'dining', 2, false],
   [5, '골프채 (여성용 1세트)', '스포츠', 'golf', 2, false],
   [6, 'TV', '가전', 'tv', 3, true],
@@ -56,20 +56,18 @@ const RAW = [
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
 ]
 
-const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 81,457마일입니다 (2026-12-10 기준). 1월 말 인도 시점에는 약 83,500마일이 될 예정입니다.
+const CAR_DESCRIPTION = `2018년식 Honda HR-V LX AWD, 현재 주행거리 81,833마일입니다 (2026-12-29 기준). 1월 22일 전후 인도 시점에는 약 83,000마일이 될 예정입니다.
 
 [구매 및 운행 이력]
-• 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 30,500 mi 운행
+• 2025년 6월 구매 (2025-07-16 VA 타이틀 등록 기준 50,944 mi) → 약 30,900 mi 운행
 • 보유 중 무사고
-• Carfax 기준 미조치 리콜 0건 · VA 등록 2027-07-31까지 유효
 
-[주요 정비 이력 (Carfax 확인)]
+[주요 정비 이력]
 • 2025-08-06 (53,390 mi) / 2025-12-04 (61,386 mi): 오일·필터 및 오일류 점검
-• 2026-03-14 (66,301 mi): VA 안전검사(Safety Inspection) 통과 (~2027년 3월 유효)
 • 2026-04-09 (70,147 mi): 오일·필터 교체 및 냉각수 플러시
 • 2026-10-21 (77,073 mi): 합성유 오일·필터, 엔진/캐빈 에어필터 교체
 
-가격 $13,500 (네고 가능)입니다. 시승과 명의 이전은 픽업 기간(1/17~1/26) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
+가격 $13,500 (네고 가능)입니다. 시승과 명의 이전은 픽업 기간(1/17~1/22) 중 일정을 맞춰 진행합니다. 방문 전에 원하시는 시간을 문의로 알려 주세요.`
 
 const TABLE_DESCRIPTION = `IKEA EKEDALEN 화이트 확장형 식탁입니다. 평소엔 4인용으로, 손님이 오면 하단 숨은 상판을 당겨 6인용으로 넓혀 쓸 수 있습니다.
 
@@ -267,9 +265,9 @@ const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코�
 
 const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 2930, 55.6 × 38.7 × 65.1cm)입니다. 반투명 서랍 3칸 모두 여닫힘 부드럽고 안팎 깨끗합니다.`
 
-const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
+const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/17~1/22) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
-const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/23~1/26) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/17~1/22) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
 
 • 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
@@ -295,12 +293,12 @@ const photo = (path) => `${import.meta.env.BASE_URL}${path}`
 // returning visitor's saved copy picks it up once (see lib/storage.js).
 const ITEM_UPDATES = {
   itm_001: {
-    rev: 4,
-    title: '2018 Honda HR-V LX (81,457 mi)',
+    rev: 5,
+    title: '2018 Honda HR-V LX (81,833 mi)',
     category: '차량',
     price: 13500,
     originalPrice: null,
-    priceNote: '네고 가능 · 1월 말 인도 시점 약 83,500 mi 예상',
+    priceNote: '네고 가능 · 1/22 전후 인도 시점 약 83,000 mi 예상',
     artCount: 0,
     images: [
       photo('items/itm_001/1.jpg'),
@@ -528,7 +526,7 @@ const ITEM_UPDATES = {
     title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
     price: 120,
     originalPrice: null,
-    priceNote: '매트리스·침대커버 포함 · 대형 픽업(1/23~26)',
+    priceNote: '매트리스·침대커버 포함 · 대형 픽업(1/17~22)',
     artCount: 0,
     images: [
       photo('items/itm_028/1.jpg'),
@@ -690,7 +688,7 @@ const ITEM_UPDATES = {
     category: '대형가구',
     price: 0,
     originalPrice: null,
-    priceNote: '무료 나눔 · 대형 픽업(1/23~26)',
+    priceNote: '무료 나눔 · 대형 픽업(1/17~22)',
     artCount: 0,
     images: [
       photo('items/itm_046/1.jpg'),
@@ -715,8 +713,8 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
     artCount,
     images: [],
     views: 0,
-    pickupStart: large ? '2027-01-23' : null,
-    pickupEnd: large ? '2027-01-26' : null,
+    pickupStart: large ? '2027-01-17' : null,
+    pickupEnd: large ? '2027-01-22' : null,
     createdAt: '2026-11-30',
     description: '',
     rev: 0,
@@ -738,7 +736,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 19
+export const SEED_VERSION = 20
 
 export function seedData() {
   return {
