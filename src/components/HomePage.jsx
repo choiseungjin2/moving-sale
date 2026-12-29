@@ -56,12 +56,9 @@ function InfoTile({ icon, label, value, sub }) {
 export function Hero({ settings, counts }) {
   const generalLabel =
     settings.pickupStart && settings.pickupEnd
-      ? `${shortDate(settings.pickupStart)}~${shortDate(settings.pickupEnd)}`
+      ? `${shortDate(settings.pickupStart)}~${shortDate(settings.pickupEnd)} (협의 가능)`
       : null
-  const largeLabel =
-    settings.largePickupStart && settings.largePickupEnd
-      ? `${shortDate(settings.largePickupStart)}~${shortDate(settings.largePickupEnd)}`
-      : null
+  const largeLabel = null
 
   return (
     <section className="wrap mt-3 sm:mt-7">

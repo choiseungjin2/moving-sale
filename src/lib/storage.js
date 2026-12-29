@@ -15,11 +15,24 @@ export function normalizeData(input) {
   if (!input || typeof input !== 'object') return base
 
   const settings = { ...DEFAULT_SETTINGS, ...(input.settings || {}) }
+  // Force unified pickup window (1/17~1/22, negotiable) over stale localStorage copies.
+  if (settings.pickupEnd === '2027-01-26') settings.pickupEnd = '2027-01-22'
+  if (settings.largePickupStart === '2027-01-23' || settings.largePickupEnd === '2027-01-26') {
+    settings.largePickupStart = ''
+    settings.largePickupEnd = ''
+  }
   // A saved copy from before the open-chat link existed has an empty value;
   // fill it from the default so the inquiry button works for everyone.
   if (!String(settings.kakaoUrl || '').trim()) settings.kakaoUrl = DEFAULT_SETTINGS.kakaoUrl
   const intro = String(settings.intro || '').trim()
-  if (!intro || intro === PREVIOUS_INTRO) settings.intro = DEFAULT_SETTINGS.intro
+  if (
+    !intro ||
+    intro === PREVIOUS_INTRO ||
+    intro ===
+      '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다.'
+  ) {
+    settings.intro = DEFAULT_SETTINGS.intro
+  }
   const items = Array.isArray(input.items) ? input.items : base.items
 
   const cleaned = items
@@ -44,8 +57,14 @@ export function normalizeData(input) {
       images: Array.isArray(item.images) ? item.images.filter((u) => typeof u === 'string' && u.trim()) : [],
       views: Math.max(0, Number(item.views) || 0),
       rev: Math.max(0, Number(item.rev) || 0),
-      pickupStart: item.pickupStart || null,
-      pickupEnd: item.pickupEnd || null,
+      pickupStart:
+        item.pickupStart === '2027-01-23' && item.pickupEnd === '2027-01-26'
+          ? null
+          : item.pickupStart || null,
+      pickupEnd:
+        item.pickupStart === '2027-01-23' && item.pickupEnd === '2027-01-26'
+          ? null
+          : item.pickupEnd || null,
       createdAt: item.createdAt || new Date().toISOString().slice(0, 10),
       description: String(item.description || ''),
     }))

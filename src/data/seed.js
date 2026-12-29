@@ -736,7 +736,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 22
+export const SEED_VERSION = 23
 
 export function seedData() {
   return {
