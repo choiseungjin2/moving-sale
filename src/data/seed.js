@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS = {
   title: '무빙세일',
   subtitle: '정든 물건, 좋은 곳으로',
   intro:
-    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다.',
+    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 픽업 기간은 1/17~1/22 (협의 가능)입니다.',
   pickupArea: 'Vienna / Tysons, VA (22182)',
   pickupStart: '2027-01-17',
   pickupEnd: '2027-01-22',
@@ -736,7 +736,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 20
+export const SEED_VERSION = 21
 
 export function seedData() {
   return {
