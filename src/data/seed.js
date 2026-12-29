@@ -455,9 +455,9 @@ const ITEM_UPDATES = {
     description: COFFEE_DESCRIPTION,
   },
   itm_022: {
-    rev: 1,
+    rev: 2,
     title: 'COSORI 1.7L 유리 전기포트 (미국 120V)',
-    price: 8,
+    price: 5,
     originalPrice: null,
     priceNote: '미국 120V · 1.7L 대용량',
     artCount: 0,
@@ -748,7 +748,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 27
+export const SEED_VERSION = 28
 
 export function seedData() {
   return {
