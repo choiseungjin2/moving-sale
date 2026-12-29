@@ -9,8 +9,8 @@ export const DEFAULT_SETTINGS = {
   pickupArea: 'Vienna / Tysons, VA (22182)',
   pickupStart: '2027-01-17',
   pickupEnd: '2027-01-22',
-  largePickupStart: '2027-01-17',
-  largePickupEnd: '2027-01-22',
+  largePickupStart: '',
+  largePickupEnd: '',
   pickupOnly: true,
   smokeFree: true,
   paymentMethods: 'Zelle / Venmo',
@@ -24,7 +24,6 @@ export const DEFAULT_SETTINGS = {
 
 // [no, title, category, art scene, photo count, heavy pickup window]
 const RAW = [
-  [1, '2018 Honda HR-V LX (81,833 mi)', '차량', 'car', 5, false],
   [2, '티테이블', '가구', 'dining', 2, false],
   [5, '골프채 (여성용 1세트)', '스포츠', 'golf', 2, false],
   [6, 'TV', '가전', 'tv', 3, true],
@@ -265,9 +264,9 @@ const SOFA_DESCRIPTION = `원목 프레임이 튼튼하고 예쁜 블라스코�
 
 const STERILITE_CART_DESCRIPTION = `Sterilite 와이드 3단 서랍장(모델 2930, 55.6 × 38.7 × 65.1cm)입니다. 반투명 서랍 3칸 모두 여닫힘 부드럽고 안팎 깨끗합니다.`
 
-const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/17~1/22) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
+const QUEEN_BED_SET_DESCRIPTION = `코스트코 퀸사이즈 매트리스, 하단 박스스프링(모서리 보호캡 포함), 바퀴형 블랙 스틸 프레임, 사진상 침대 커버까지 모두 포함된 일괄 풀세트입니다. 직접 픽업(1/17~1/22, 협의 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).`
 
-const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/17~1/22) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
+const KURA_BED_DESCRIPTION = `이케아(IKEA) 인기 키즈 침대 KURA(쿠라) 트윈 리버서블 2층 침대입니다. (프레임 신품가 $299) 위아래로 뒤집어 로프트/저상형으로 모두 활용 가능하며, 매트리스와 사진상 침대 커버까지 함께 드립니다. 직접 분해/픽업(1/17~1/22, 협의 가능) 조건이며, 3층(엘리베이터 없음 · 계단 이동)이라 픽업 시 함께 내려드립니다 (2인 방문 권장).
 
 • 마지막 사진은 제품 구조·크기 참고용 IKEA 공식 이미지입니다.`
 
@@ -526,7 +525,7 @@ const ITEM_UPDATES = {
     title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
     price: 120,
     originalPrice: null,
-    priceNote: '매트리스·침대커버 포함 · 대형 픽업(1/17~22)',
+    priceNote: '매트리스·침대커버 포함',
     artCount: 0,
     images: [
       photo('items/itm_028/1.jpg'),
@@ -688,7 +687,7 @@ const ITEM_UPDATES = {
     category: '대형가구',
     price: 0,
     originalPrice: null,
-    priceNote: '무료 나눔 · 대형 픽업(1/17~22)',
+    priceNote: '무료 나눔',
     artCount: 0,
     images: [
       photo('items/itm_046/1.jpg'),
@@ -713,8 +712,8 @@ export const seedItems = RAW.map(([no, title, category, art, artCount, large]) =
     artCount,
     images: [],
     views: 0,
-    pickupStart: large ? '2027-01-17' : null,
-    pickupEnd: large ? '2027-01-22' : null,
+    pickupStart: null,
+    pickupEnd: null,
     createdAt: '2026-11-30',
     description: '',
     rev: 0,
@@ -731,12 +730,13 @@ export const REMOVED_SEED_IDS = [
   'itm_009',
   'itm_013',
   'itm_048',
+  'itm_001',
 ]
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 21
+export const SEED_VERSION = 22
 
 export function seedData() {
   return {
