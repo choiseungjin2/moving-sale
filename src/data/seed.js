@@ -681,12 +681,14 @@ const ITEM_UPDATES = {
     description: VASE_DESCRIPTION,
   },
   itm_046: {
-    rev: 1,
+    rev: 2,
     title: '블라스코프(blåskov) 원목 3인용 소파 (무료 나눔)',
     category: '대형가구',
     price: 0,
     originalPrice: null,
-    priceNote: '무료 나눔',
+    priceNote: '무료 나눔 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [
       photo('items/itm_046/1.jpg'),
@@ -736,7 +738,7 @@ export const REMOVED_SEED_IDS = [
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 24
+export const SEED_VERSION = 25
 
 export function seedData() {
   return {

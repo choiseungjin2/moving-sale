@@ -92,6 +92,8 @@ const SEED_CONTENT_FIELDS = [
   'artCount',
   'images',
   'description',
+  'pickupStart',
+  'pickupEnd',
 ]
 
 /**
