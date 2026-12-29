@@ -94,12 +94,6 @@ export default function ContactSheet({ item, settings, onClose, notify }) {
             onClick={() => copy(message, '문의 문구를 복사했어요')}
           />
           <ActionRow
-            icon="mail"
-            title="이메일 복사"
-            subtitle={settings.contactEmail}
-            onClick={() => copy(settings.contactEmail, '이메일 주소를 복사했어요')}
-          />
-          <ActionRow
             icon="link"
             title="이 매물 링크 복사"
             subtitle="가족·지인에게 공유할 때"

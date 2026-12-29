@@ -5,7 +5,7 @@ export const DEFAULT_SETTINGS = {
   title: '무빙세일',
   subtitle: '정든 물건, 좋은 곳으로',
   intro:
-    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 픽업 기간은 1/17~1/22 (협의 가능)입니다.',
+    '2027년 1월, 가족이 한국으로 돌아갑니다. 그동안 정들어 함께한 물건들을 좋은 분께 넘기려 합니다. 모든 물건은 비흡연 · 반려동물 없는 4인 가족(초등 저학년 2)이 깨끗하게 사용한 물건입니다. 픽업 기간은 1/17~1/22(협의 가능)이며, 일부 물품은 1/22(금) 픽업만 가능합니다.',
   pickupArea: 'Vienna / Tysons, VA (22182)',
   pickupStart: '2027-01-17',
   pickupEnd: '2027-01-22',
@@ -49,7 +49,6 @@ const RAW = [
   [35, '옷걸이', '생활용품', 'hanger', 2, false],
   [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
   [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
-  [41, '이케아 SKOGSDUVA 하이파일 러그 (133×160cm)', '인테리어', 'box', 0, false],
   [44, 'Lodge 12인치 주물 스킬렛 (10SK)', '주방', 'kitchen', 0, false],
   [45, '크리스마스 트리 에나멜 주물 냄비 (더치오븐)', '주방', 'kitchen', 0, false],
 ]
@@ -175,7 +174,6 @@ const VACUUM_DESCRIPTION = `LG 코드제로 A9 무선청소기입니다. 미국 
 • 본체 (Smart Inverter Motor)
 • 바닥 스탠드형 충전 거치대
 • 배터리 2개 (여분 배터리 2021-05-20 제조 포함)
-• 미사용 비닐 포장 미니 파워/침구 브러시
 • 틈새 노즐 · 2-in-1 콤비네이션 브러시 · 액세서리 홀더
 
 [상태]
@@ -308,10 +306,10 @@ const ITEM_UPDATES = {
     description: CAR_DESCRIPTION,
   },
   itm_002: {
-    rev: 2,
+    rev: 3,
     title: 'HAY DLM (Don\'t Leave Me) 사이드 테이블',
     category: '가구',
-    price: 30,
+    price: 20,
     originalPrice: null,
     priceNote: '덴마크 디자인 브랜드 HAY · 사용감·변색 있음',
     artCount: 0,
@@ -323,9 +321,9 @@ const ITEM_UPDATES = {
     description: HAY_TABLE_DESCRIPTION,
   },
   itm_005: {
-    rev: 3,
+    rev: 4,
     title: '여성용 골프채 풀세트 (TaylorMade RBZ + 캐디백)',
-    price: 100,
+    price: 70,
     originalPrice: null,
     priceNote: '드라이버+우드/유틸4+아이언4+퍼터+캐디백 일괄',
     artCount: 0,
@@ -340,9 +338,9 @@ const ITEM_UPDATES = {
     description: GOLF_SET_DESCRIPTION,
   },
   itm_006: {
-    rev: 4,
+    rev: 5,
     title: '삼성 55인치 커브드 4K UHD 스마트 TV (UN55KU650DF)',
-    price: 50,
+    price: 40,
     originalPrice: null,
     priceNote: '스탠드 · 한국어 삼성 리모컨 · 전원선 포함',
     artCount: 0,
@@ -355,10 +353,10 @@ const ITEM_UPDATES = {
     description: TV_DESCRIPTION,
   },
   itm_007: {
-    rev: 3,
+    rev: 4,
     title: 'Brother 흑백 레이저 복합기 (HL-L2390DW)',
     category: '가전',
-    price: 55,
+    price: 50,
     originalPrice: null,
     priceNote: '11월 토너 교체 · 미개봉 새 토너 1개 · 레터지 500매 포함',
     art: 'printer',
@@ -390,11 +388,13 @@ const ITEM_UPDATES = {
     description: DESK_SET_DESCRIPTION,
   },
   itm_011: {
-    rev: 5,
+    rev: 6,
     title: '이케아 4~6인 확장형 식탁 (EKEDALEN · 의자 4개 무료 포함)',
-    price: 55,
+    price: 70,
     originalPrice: null,
-    priceNote: '원하시면 사진 속 원목 의자 4개 무료 포함 (사용감 있음)',
+    priceNote: '원하시면 사진 속 원목 의자 4개 무료 포함 (사용감 있음) · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [
       photo('items/itm_011/1.jpg'),
@@ -405,11 +405,13 @@ const ITEM_UPDATES = {
     description: TABLE_DESCRIPTION,
   },
   itm_012: {
-    rev: 3,
+    rev: 4,
     title: '이케아 플로어 스탠드 조명 (3개)',
-    price: 20,
+    price: 10,
     originalPrice: null,
-    priceNote: '개당 $8 · 3개 일괄 $20',
+    priceNote: '3개 일괄 $10 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [
       photo('items/itm_012/1.jpg'),
@@ -475,18 +477,19 @@ const ITEM_UPDATES = {
     description: SHARK_VACUUM_DESCRIPTION,
   },
   itm_024: {
-    rev: 1,
+    rev: 2,
     title: 'LG 코드제로 A9 무선청소기 (배터리 2개 · 스탠드 포함)',
     category: '생활가전',
-    price: 95,
+    price: 70,
     originalPrice: null,
-    priceNote: '배터리 2개 · 충전 스탠드 · 미사용 침구브러시 포함',
+    priceNote: '배터리 2개 · 충전 스탠드 포함 · 1/22(금) 픽업',
+    pickupStart: '2027-01-22',
+    pickupEnd: '2027-01-22',
     artCount: 0,
     images: [
       photo('items/itm_024/1.jpg'),
       photo('items/itm_024/2.jpg'),
       photo('items/itm_024/3.jpg'),
-      photo('items/itm_024/4.jpg'),
     ],
     description: VACUUM_DESCRIPTION,
   },
@@ -505,10 +508,10 @@ const ITEM_UPDATES = {
     description: KIDS_CHAIR_DESCRIPTION,
   },
   itm_027: {
-    rev: 2,
+    rev: 3,
     title: '다이슨 슈퍼소닉 헤어드라이어 (스탠드 · 노즐 2개 포함)',
     category: '뷰티가전',
-    price: 125,
+    price: 70,
     originalPrice: null,
     priceNote: '미국 110V · 정품 마그네틱 스탠드 · 노즐 2개 포함',
     artCount: 0,
@@ -520,9 +523,9 @@ const ITEM_UPDATES = {
     description: DYSON_DESCRIPTION,
   },
   itm_028: {
-    rev: 2,
+    rev: 3,
     title: '이케아 KURA(쿠라) 2층 리버서블 침대 (매트리스 포함)',
-    price: 120,
+    price: 100,
     originalPrice: null,
     priceNote: '매트리스·침대커버 포함',
     artCount: 0,
@@ -534,9 +537,9 @@ const ITEM_UPDATES = {
     description: KURA_BED_DESCRIPTION,
   },
   itm_029: {
-    rev: 1,
+    rev: 2,
     title: 'Sterilite 와이드 3단 서랍장',
-    price: 8,
+    price: 5,
     originalPrice: null,
     priceNote: '55.6 × 38.7 × 65.1cm · 깨끗',
     artCount: 0,
@@ -548,9 +551,9 @@ const ITEM_UPDATES = {
     description: STERILITE_CART_DESCRIPTION,
   },
   itm_030: {
-    rev: 1,
+    rev: 2,
     title: '한샘 하우즈(HANSSEM HOWIZ) 4단 서랍장',
-    price: 25,
+    price: 10,
     originalPrice: null,
     priceNote: '한샘 정품 · 크림 아이보리',
     artCount: 0,
@@ -558,11 +561,11 @@ const ITEM_UPDATES = {
     description: HOWIZ_DRAWER_DESCRIPTION,
   },
   itm_031: {
-    rev: 3,
+    rev: 4,
     title: '이케아 ALEX 도어 수납장 / 협탁 (2개)',
-    price: 35,
+    price: 15,
     originalPrice: null,
-    priceNote: '개당 $20 · 2개 일괄 $35',
+    priceNote: '2개 일괄 $15',
     artCount: 0,
     images: [
       photo('items/itm_031/3.jpg'),
@@ -593,12 +596,12 @@ const ITEM_UPDATES = {
     description: GYM_BALL_DESCRIPTION,
   },
   itm_038: {
-    rev: 3,
+    rev: 4,
     category: '가구',
     title: '원목 X-백 식탁의자 (4개 세트)',
-    price: 20,
+    price: 10,
     originalPrice: null,
-    priceNote: '4개 일괄 $20 (개당 $5)',
+    priceNote: '4개 일괄 $10',
     artCount: 0,
     images: [
       photo('items/itm_038/1.jpg'),
@@ -650,10 +653,10 @@ const ITEM_UPDATES = {
     description: LODGE_SKILLET_DESCRIPTION,
   },
   itm_045: {
-    rev: 2,
+    rev: 3,
     title: '크리스마스 트리 에나멜 주물 냄비 (더치오븐)',
     category: '주방',
-    price: 10,
+    price: 5,
     originalPrice: null,
     priceNote: '골드 노브 · 내부 코팅 깨끗',
     artCount: 0,
@@ -665,11 +668,11 @@ const ITEM_UPDATES = {
     description: DUTCH_OVEN_DESCRIPTION,
   },
   itm_020: {
-    rev: 2,
+    rev: 3,
     title: '이케아 유리 꽃병 2개 (505.837.12 · PÅDRAG)',
-    price: 8,
+    price: 5,
     originalPrice: null,
-    priceNote: '개당 $5 · 2개 일괄 $8',
+    priceNote: '2개 일괄 $5',
     artCount: 0,
     images: [
       photo('items/itm_020/1.jpg'),
@@ -733,12 +736,13 @@ export const REMOVED_SEED_IDS = [
   'itm_048',
   'itm_001',
   'itm_034',
+  'itm_041',
 ]
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 25
+export const SEED_VERSION = 26
 
 export function seedData() {
   return {
