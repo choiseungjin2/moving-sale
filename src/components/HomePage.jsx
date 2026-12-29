@@ -308,24 +308,30 @@ export function ItemCard({ item, settings }) {
 export default function HomePage({ data, filter, setFilter, query, setQuery }) {
   const { settings, items } = data
 
+  // Hide listings without photos from the public grid (they remain in /#/admin).
+  const photoItems = useMemo(
+    () => items.filter((item) => Array.isArray(item.images) && item.images.length > 0),
+    [items],
+  )
+
   const counts = useMemo(
     () => ({
-      selling: items.filter((item) => item.status === 'selling').length,
-      reserved: items.filter((item) => item.status === 'reserved').length,
-      sold: items.filter((item) => item.status === 'sold').length,
+      selling: photoItems.filter((item) => item.status === 'selling').length,
+      reserved: photoItems.filter((item) => item.status === 'reserved').length,
+      sold: photoItems.filter((item) => item.status === 'sold').length,
     }),
-    [items],
+    [photoItems],
   )
 
   const visible = useMemo(() => {
     const q = query.trim().toLowerCase()
-    return items
+    return photoItems
       .filter((item) => (filter === 'all' ? true : item.status === filter))
       .filter((item) =>
         q ? `${item.title} ${item.category} ${itemNo(item)}`.toLowerCase().includes(q) : true,
       )
       .sort((a, b) => SORT_RANK[a.status] - SORT_RANK[b.status] || a.no - b.no)
-  }, [items, filter, query])
+  }, [photoItems, filter, query])
 
   return (
     <div className="min-h-screen pb-4">
@@ -337,7 +343,7 @@ export default function HomePage({ data, filter, setFilter, query, setQuery }) {
         query={query}
         onQuery={setQuery}
         counts={counts}
-        total={items.length}
+        total={photoItems.length}
         shown={visible.length}
       />
 

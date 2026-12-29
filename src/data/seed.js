@@ -46,7 +46,6 @@ const RAW = [
   [30, '한샘 4단 랙', '수납', 'shelf', 2, false],
   [31, '협탁 (2개)', '가구', 'dining', 2, true],
   [32, '퀸침대 매트리스', '대형가구', 'bed', 3, true],
-  [34, '짐볼', '스포츠', 'ball', 2, false],
   [35, '옷걸이', '생활용품', 'hanger', 2, false],
   [38, '원목 X-백 식탁의자 (4개)', '가구', 'dining', 0, false],
   [39, '콜맨 접이식 캠핑의자 2개', '스포츠', 'box', 0, false],
@@ -731,12 +730,13 @@ export const REMOVED_SEED_IDS = [
   'itm_013',
   'itm_048',
   'itm_001',
+  'itm_034',
 ]
 
 // Bumped whenever seed.js gains a brand-new listing (not just edits), so a
 // returning visitor's localStorage copy also receives items it never saw.
 // Entries appended this way must carry a `rev` (see ITEM_UPDATES).
-export const SEED_VERSION = 23
+export const SEED_VERSION = 24
 
 export function seedData() {
   return {
